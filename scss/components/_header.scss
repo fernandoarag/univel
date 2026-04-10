@@ -1,0 +1,881 @@
+@import "../main/variables";
+@import "../main/patterns";
+@import "../main/mixins";
+
+@keyframes fadeIn {
+	0% {
+		opacity: 0;
+		transform: translateY(0);
+	}
+
+	100% {
+		opacity: 1;
+		transform: translateY(-20px);
+	}
+}
+
+@keyframes changeIconMenu {
+	0% {
+		opacity: 0;
+		transform: rotate(25deg);
+	}
+
+	100% {
+		opacity: 1;
+		transform: rotate(0deg);
+	}
+}
+
+.container {
+	@extend %container;
+}
+
+.header {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	background: rgba(33, 79, 150, 0.8);
+	backdrop-filter: blur(7px);
+	z-index: z(header);
+	transition: 0.3s ease-in;
+
+	&__main {
+		padding: 1.8rem 0;
+		position: relative;
+
+		.container {
+			@include flex(row, center, space-between, 3rem);
+		}
+
+		&__logo {
+			max-width: 13.1rem;
+		}
+
+		&__nav {
+			@include flex(row, center, space-between, 6.4rem);
+
+			&__menu {
+				@include flex(row, center, center, 4rem);
+
+				&__link {
+					@extend %body-16-medium;
+					color: $neutral-100;
+					transition: all 0.3s ease;
+					@include flex(row, center, center, 0.8rem);
+
+					&:hover {
+						color: $menu;
+					}
+
+					svg {
+						transition: all 0.3s ease-in-out;
+					}
+
+					&.active {
+						svg {
+							transform: rotate(180deg);
+						}
+					}
+				}
+			}
+
+			&__actions {
+				display: flex;
+				align-items: center;
+				gap: 1.2rem;
+
+				&--one {
+					@extend %button-blue-light;
+				}
+
+				&--two {
+					@extend %button-blue-dark;
+				}
+			}
+		}
+
+		&__submenu {
+			opacity: 0;
+			pointer-events: none;
+			position: absolute;
+			z-index: 10;
+			width: 100%;
+			max-width: max-content;
+			background: $neutral-100;
+			padding: 3.2rem;
+			border-radius: 1.6rem;
+			box-shadow: 0px 12px 45.1px -10px rgba(0, 103, 138, 0.1);
+			transition: all 0.4s ease-in-out;
+
+			&.active {
+				animation: fadeIn 0.4s ease-in-out forwards;
+				pointer-events: all;
+			}
+
+			&.sou-univel {
+				background-color: $pos-graduacao-mestrado-blue-300;
+				top: 90px !important;
+
+				@include responsive(1670px) {
+					left: 60% !important;
+				}
+
+				@include responsive(1250px) {
+					left: 65% !important;
+				}
+			}
+
+			&__container {
+				display: grid;
+				grid-template-columns: repeat(2, auto);
+				column-gap: 4rem;
+
+				&.title-description {
+					grid-template-columns: repeat(1, 1fr);
+				}
+
+				&.link {
+					grid-template-columns: repeat(1, 1fr);
+				}
+
+				&.two-column {
+					gap: 0;
+				}
+			}
+
+			&__stack {
+				&.two-column {
+					&:first-child {
+						padding-right: 3rem;
+						margin-right: 3rem;
+						border-right: 1px solid $neutral-300;
+					}
+
+					&:last-child {
+						padding-left: 3rem;
+					}
+				}
+			}
+
+			&__heading {
+				color: $neutral-600;
+				@extend %body-12-regular;
+
+				&.sou-univel {
+					color: $institucional-200 !important;
+				}
+			}
+
+			&__items {
+				ul {
+					display: grid;
+					grid-template-columns: repeat(1, 1fr);
+					margin-top: 1.6rem;
+					row-gap: 2.4rem;
+
+					&.title-description {
+						grid-template-columns: repeat(2, 1fr);
+					}
+
+					&.two-column,
+					&#menu-graduacao {
+						grid-template-columns: repeat(2, auto);
+						row-gap: 1.6rem;
+						column-gap: 4rem;
+					}
+
+					li {
+						a {
+							@extend %body-14-regular;
+							color: $neutral-900 !important;
+							text-align: left;
+							width: 100%;
+							max-width: 18.5rem;
+							transition: all 0.3s ease-in-out;
+
+							&:hover {
+								opacity: 70%;
+							}
+
+							&__title {
+								@extend %body-14-regular;
+								color: $neutral-900 !important;
+							}
+
+							&__description {
+								@extend %body-14-regular;
+								color: $neutral-600 !important;
+							}
+
+							&.title-description {
+								max-width: 28.8rem;
+							}
+
+							&.two-column {
+								max-width: 18.4rem;
+							}
+
+							&.sou-univel {
+								color: $neutral-100 !important;
+							}
+
+						}
+					}
+
+				}
+
+				&.sou-univel {
+					ul {
+						li {
+							a {
+								color: $neutral-100 !important;
+							}
+						}
+					}
+				}
+
+			}
+
+
+		}
+	}
+
+
+	&__submain {
+		padding: 1.2rem 0;
+		border-top: 1px solid rgba(53, 105, 183, 0.6);
+
+		.container {
+			@include flex(row, center, center, 4rem);
+		}
+
+		&__nav {
+			&__menu {
+				@include flex(row, center, center, 4rem);
+
+				a {
+					@extend %body-16-medium;
+					color: $menu;
+					transition: all 0.3s ease;
+
+					&:hover {
+						color: $neutral-100;
+					}
+				}
+			}
+		}
+	}
+
+	&__mobile {
+		display: none;
+		position: relative;
+
+		&__container {
+			@extend %container;
+		}
+
+		&__icon {
+			display: none;
+
+			&.active {
+				animation: changeIconMenu 0.4s ease-in-out;
+				display: block;
+			}
+		}
+
+		&__cta {
+			@extend %button-primary-blue-small;
+			margin-right: 1.2rem;
+			padding: 0 1.6rem !important;
+		}
+
+		&__menu {
+			width: 4.2rem;
+			height: 4.2rem;
+			padding: 0.9rem;
+			@extend %center;
+			border-radius: 0.8rem;
+			background: $pos-graduacao-mestrado-blue-300;
+		}
+
+		&__wrapper {
+			border-bottom: 1px solid #214f96;
+
+			&:nth-child(4) {
+				border: none;
+			}
+		}
+
+		&__nav {
+			height: 100vh;
+			overflow-y: scroll;
+			scrollbar-width: none;
+			display: none;
+			background-color: $pos-graduacao-mestrado-blue-500 !important;
+			position: absolute;
+			z-index: 1;
+			top: 73px;
+			width: 100%;
+		}
+
+		&__heading {
+			display: block;
+			width: 100%;
+			@extend %body-12-regular;
+			color: $institucional-200;
+			margin-bottom: 1.2rem;
+
+			&--submain {
+				color: $neutral-600;
+				@extend %body-14-regular;
+				margin-bottom: 1.6rem;
+			}
+		}
+
+		&__stack {
+			padding: 2.4rem 0 4rem 0;
+
+			&:first-child {
+				padding: 0 0 2.4rem 0;
+			}
+
+			&:last-child {
+				padding: 0;
+			}
+		}
+
+		&__title {
+			display: block;
+			width: 100%;
+			@extend %body-14-regular;
+			color: $institucional-200;
+			margin-bottom: 1.2rem;
+		}
+
+		&__description {
+			display: block;
+			@extend %body-14-regular;
+			color: $neutral-100;
+
+			&:last-child {
+				margin-bottom: 0;
+			}
+		}
+
+		&__items {
+			@include flex(column, flex-start, flex-start, 2.4rem);
+
+			li {
+				a {
+					@extend %body-14-regular;
+					color: $neutral-100;
+					transition: all 0.4s ease-in-out;
+
+					&:hover {
+						opacity: 70%;
+					}
+				}
+			}
+		}
+
+		&__item {
+			display: block;
+			width: 100%;
+			@extend %body-16-regular;
+			color: $neutral-100;
+			padding: 1.2rem 0;
+			transition: all 0.4s ease-in-out;
+
+			&:hover {
+				opacity: 70%;
+			}
+
+			a {
+				@extend %body-14-regular;
+				color: $neutral-100;
+			}
+
+			&--atendimento {
+				color: $institucional-200;
+				@extend %body-14-regular;
+				padding: 1.2rem 0;
+				transition: all 0.4s ease-in-out;
+
+				&:last-child {
+					margin-bottom: 0;
+					padding: 1.2rem 0 0 0;
+				}
+
+				&:first-child {
+					padding: 0 0 1.2rem 0;
+				}
+
+				&:hover {
+					opacity: 70%;
+				}
+			}
+		}
+
+		&__main {
+			padding: 0px 2.4rem;
+			background-color: $pos-graduacao-mestrado-blue-300;
+		}
+
+		&__submain {
+			padding: 0px 2.4rem;
+			background-color: $pos-graduacao-mestrado-blue-500 !important;
+		}
+
+		&__link {
+			&--action {
+				@extend %button-blue-dark;
+				display: flex !important;
+				align-items: center !important;
+				justify-content: space-between !important;
+				gap: 0.8rem !important;
+				padding: 1.6rem !important;
+				background-color: $pos-graduacao-mestrado-blue-500 !important;
+
+				svg {
+					path {
+						stroke: $neutral-100;
+					}
+				}
+
+				&.active {
+					border-radius: 0.8rem 0.8rem 0 0;
+					border-bottom: 1px solid #214f96;
+				}
+			}
+
+			&--main {
+				display: block;
+				color: $neutral-100;
+				display: flex !important;
+				align-items: center !important;
+				justify-content: space-between !important;
+				@extend %body-16-regular;
+				padding: 2.1rem 0;
+
+				svg {
+					transform: rotate(90deg);
+				}
+			}
+
+			&--submain {
+				color: $neutral-100;
+				display: block;
+				width: 100%;
+				display: flex !important;
+				align-items: center !important;
+				justify-content: flex-start !important;
+				@extend %body-16-regular;
+				padding: 2.1rem 0;
+				transition: opacity 0.3s ease-in-out;
+
+				&:hover {
+					opacity: 60%;
+				}
+
+				svg {
+					transition: all 0.3s ease-in-out;
+				}
+
+				&.active {
+					svg {
+						transform: rotate(-90deg);
+					}
+				}
+			}
+		}
+
+		&__submenu {
+			&--sou-univel {
+				padding: 1.6rem;
+				background-color: $pos-graduacao-mestrado-blue-500 !important;
+				border-radius: 0 0 0.8rem 0.8rem;
+			}
+
+			&--submain {
+				min-height: 100vh;
+				overflow-y: scroll;
+				scrollbar-width: none;
+				position: absolute;
+				z-index: 3;
+				top: 0;
+				left: 0;
+				width: 100%;
+				padding: 2.4rem;
+				background-color: $neutral-100;
+
+				a {
+					color: $neutral-800;
+				}
+			}
+		}
+
+		&__prev {
+			@include flex(row, flex-start, flex-start, 4px);
+			padding-bottom: 1.6rem;
+			border-bottom: 1px solid #e4e7ec;
+			width: 100%;
+			margin-bottom: 2.1rem;
+
+			span {
+				color: $graduacao-primary-300;
+				margin-top: 4px;
+			}
+		}
+	}
+
+	#menu-link-mobile {
+		color: $neutral-100;
+		display: block;
+		width: 100%;
+		@extend %body-16-regular;
+		transition: opacity 0.3s ease-in-out;
+
+		&:hover {
+			opacity: 60%;
+		}
+
+		svg {
+			transition: all 0.3s ease-in-out;
+		}
+
+		&.active {
+			svg {
+				transform: rotate(-90deg);
+			}
+		}
+	}
+
+	#menu-content-mobile {
+		color: $neutral-100;
+		height: 0;
+		pointer-events: none;
+		opacity: 0;
+		transition: all 0.1s ease-in;
+
+		&.active {
+			height: auto;
+			pointer-events: all;
+			opacity: 1;
+			margin-bottom: 2.4rem;
+		}
+	}
+
+	@include responsive(991px) {
+
+		&__main,
+		&__submain {
+			display: none;
+		}
+
+		&__mobile {
+			display: flex;
+
+			.container {
+				width: 100%;
+				@include flex(row, center, flex-start);
+			}
+
+			&__logo {
+				margin-right: auto;
+			}
+
+			&__nav {
+				display: block;
+				opacity: 0;
+				transform: translateX(100%);
+				transition: all 0.4s ease-in-out;
+
+				&.active {
+					transform: translateX(0%);
+					opacity: 1;
+				}
+			}
+		}
+
+		padding: 1.9rem 0;
+	}
+
+	&.hide {
+		transform: translateY(-100%);
+	}
+
+	&.scrolling {
+		background: rgba(33, 79, 150, 0.8);
+		backdrop-filter: blur(7px);
+	}
+}
+
+
+.header-blog {
+	display: flex;
+	position: fixed;
+	width: 100%;
+	background: $neutral-100;
+	z-index: z("header");
+	height: 11rem;
+	transition: 0.3s ease-in;
+
+	.container {
+		@include flex(row, center, flex-start);
+		position: relative;
+		width: 100%;
+	}
+
+	&__logo {
+		margin-right: auto;
+	}
+
+	&__nav {
+
+		>ul {
+			@include flex(row, center, flex-start, 4rem);
+
+			li {
+
+
+				>a {
+					@include flex(row, center, flex-start, 0.4rem);
+					color: $neutral-800;
+					@extend %body-16-regular;
+					white-space: nowrap;
+					transition: .3s ease;
+
+					&:hover {
+						color: $institucional-300;
+					}
+				}
+
+				&.submenu {
+					position: relative;
+					padding-right: 2rem;
+
+					&:after {
+						position: absolute;
+						content: '';
+						width: 1.6rem;
+						height: 1.6rem;
+						background: url('../../assets/icons/icon-arrowdown.svg') no-repeat center/cover;
+						top: 50%;
+						right: 0;
+						transform: translateY(-50%);
+					}
+				}
+
+				.sub-menu {
+					@include flex(column, flex-start, flex-start, 2.4rem);
+					position: absolute;
+					z-index: 10;
+					top: calc(100% + 3rem);
+					left: 50%;
+					width: 100vw;
+					max-width: fit-content;
+					background: $neutral-100;
+					padding: 3.2rem;
+					border-radius: 1.6rem;
+					box-shadow: 0px 12px 45.1px -10px rgba(0, 103, 138, 0.4);
+					transition: all 0.3s ease-in-out;
+					opacity: 0;
+					pointer-events: none;
+					transform: translate(-50%, 4rem);
+
+					&.grid {
+						display: grid;
+						column-gap: 6.2rem;
+
+						li {
+							a {
+								display: block;
+								width: 100%;
+							}
+						}
+					}
+
+					li {
+						a {
+							transition: .3s ease;
+
+							&:hover {
+								color: $institucional-300;
+							}
+						}
+					}
+
+
+					&.active {
+						opacity: 1;
+						transform: translate(-50%, 0);
+						pointer-events: all;
+					}
+				}
+			}
+		}
+	}
+
+
+
+
+	&__search {
+		@include flex(row, center, flex-start, 1rem);
+		margin-right: 4rem;
+		margin-left: auto;
+
+		input {
+			width: 100%;
+			max-width: 5rem;
+
+			&::placeholder {
+				@extend %body-16-regular;
+				color: $neutral-500;
+			}
+
+			transition: 0.3s ease;
+
+			&:focus-within {
+				max-width: 10rem;
+			}
+		}
+	}
+
+	&__link {
+		height: 4.2rem;
+		border-radius: 0.8rem;
+		background: $institucional-100;
+		color: $institucional-300;
+		padding: 0.8rem 3.2rem;
+		@include flex(row, center, flex-start, 0.8rem);
+		@extend %body-14-semibold;
+		width: 100%;
+		max-width: fit-content;
+	}
+
+	&.hide {
+		transform: translateY(-100%);
+	}
+
+	&.scrolling {
+		background: $neutral-100;
+	}
+
+	@include responsive(991px) {
+		&__nav {
+			display: none;
+		}
+
+		&__submenu {
+			display: none !important;
+		}
+	}
+
+	@include responsive(600px) {
+		&__search {
+			display: none;
+		}
+	}
+}
+
+#menu-viver-univel-1 {
+	@include flex(column, flex-start, flex-start, 2.4rem);
+
+	li {
+		a {
+			color: $institucional-200;
+			@extend %body-14-regular;
+
+			span {
+				display: block;
+				font: inherit;
+				color: $neutral-100;
+			}
+		}
+	}
+}
+
+#menu-atendimento-1 {
+	@include flex(column, flex-start, flex-start, 2.4rem);
+
+	li {
+		a {
+			color: $institucional-200;
+			@extend %body-14-regular;
+		}
+	}
+}
+
+#menu-informacoes-academicas-1 {
+	@include flex(column, flex-start, flex-start, 2.4rem);
+
+	li {
+		a {
+			color: $neutral-100;
+			@extend %body-14-regular;
+		}
+	}
+}
+
+#menu-graduacao-1,
+#menu-ead-1 {
+	margin-top: 2rem;
+	display: block;
+	column-count: 2;
+
+	li {
+		&:not(:last-child) {
+			margin-bottom: .8rem;
+		}
+
+		a {
+			color: $neutral-800;
+			@extend %body-12-regular;
+		}
+	}
+}
+
+#menu-formas-de-ingresso-1,
+#menu-bolsas-e-financiamento-1 {
+	margin-top: 2rem;
+	@include flex(column, flex-start, flex-start, .8rem);
+
+	li {
+		a {
+			color: $neutral-800;
+			@extend %body-14-regular;
+		}
+	}
+
+}
+
+#menu-graduacao {
+	grid-template-columns: repeat(3, auto);
+
+	>div {
+		&:not(:first-child) {
+			margin-left: 3.2rem;
+			padding-left: 4rem;
+			border-left: 1px solid $neutral-300;
+			min-width: 17.4rem;
+		}
+
+		span {
+			color: $pos-graduacao-mestrado-blue-500;
+			font-size: 1.6rem;
+			font-weight: 700;
+			line-height: 120%;
+		}
+
+		a {
+			color: $neutral-800 !important;
+			font-size: 1.6rem;
+			line-height: 120%;
+
+			&:hover {
+				color: $graduacao-primary-300 !important;
+			}
+		}
+	}
+}

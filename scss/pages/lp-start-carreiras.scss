@@ -1,0 +1,235 @@
+@import "../main/mixins";
+@import "../../includes/blocks/StartCarreiras/utils";
+
+body {
+	font-family: "Poppins",
+		ui-sans-serif,
+		system-ui,
+		sans-serif;
+}
+
+.container {
+	width: 100% !important;
+	margin-left: auto;
+	margin-right: auto;
+	padding-left: 16px;
+	padding-right: 16px
+}
+
+@media (min-width: 640px) {
+	.container {
+		max-width: 640px !important;
+		padding-left: 24px;
+		padding-right: 24px
+	}
+}
+
+@media (min-width: 768px) {
+	.container {
+		max-width: 768px !important;
+	}
+}
+
+@media (min-width: 1024px) {
+	.container {
+		max-width: 1024px !important;
+		padding-left: 32px;
+		padding-right: 32px;
+	}
+}
+
+@media (min-width: 1280px) {
+	.container {
+		max-width: 1280px !important;
+	}
+}
+
+@media (min-width: 1536px) {
+	.container {
+		max-width: 1536px !important;
+	}
+}
+
+.button-primary-start-carreiras {
+	display: inline-flex;
+	align-items: center;
+	grid-gap: 8px;
+	gap: 8px;
+	border-radius: 3.40282e38px;
+	background: $start-carreiras-blue-300;
+	box-shadow: 0 20px 25px -5px color-mix(in oklab, #00b4d84d 100%, transparent),
+		0 8px 10px -6px color-mix(in oklab, #00b4d84d 100%, transparent);
+	color: white;
+	font-size: 1.4rem;
+	font-weight: 600;
+	transform: scale(0.98);
+	transition-property: all;
+	transition-timing-function: cubic-bezier(.4, 0, .2, 1);
+	transition-duration: .2s;
+	line-height: normal;
+	padding: 10px 24px;
+
+	&:hover {
+		transform: scale(1.03);
+		background: $start-carreiras-blue-400;
+		box-shadow:
+			0 10px 15px -3px color-mix(in oklab, #00b4d866 100%, transparent);
+	}
+
+	&>svg {
+		width: 20px;
+		height: 20px;
+	}
+}
+
+html:not([data-scroll="0"]) {
+	.header-start-carreiras {
+		background: #0b1d42e6;
+		backdrop-filter: blur(12px);
+		box-shadow:
+			0 10px 15px -3px color-mix(in oklab, color-mix(in oklab, #000 20%, transparent) 100%, transparent),
+			0 4px 6px -4px color-mix(in oklab, color-mix(in oklab, #000 20%, transparent) 100%, transparent);
+	}
+}
+
+.header-start-carreiras {
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	background: rgba(255, 255, 255, 0);
+	transition: all 0.3s;
+	z-index: 50;
+
+	&>&__container {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		padding-top: 1.4rem;
+		padding-bottom: 1.4rem;
+
+		&>a:first-child>img {
+			object-fit: contain;
+			object-position: center;
+			height: 48px;
+			width: auto;
+
+			@include responsive(768px) {
+				height: 40px;
+			}
+		}
+
+		&>a:last-child {
+			box-shadow: none !important;
+			transform: none !important;
+
+			&:hover {
+				box-shadow: 0 10px 15px -3px color-mix(in oklab, #00b4d866 100%, transparent) !important;
+			}
+
+			@include responsive(640px) {
+				display: none;
+			}
+		}
+	}
+}
+
+.footer-start-carreiras {
+	position: relative;
+	background: rgb(7, 15, 36);
+	border-top: 1px solid rgba(255, 255, 255, 0.1);
+	padding-block-start: 64px;
+	padding-block-end: 64px;
+
+	@include responsive(766px) {
+		padding-block-start: 48px;
+		padding-block-end: 48px;
+	}
+
+	&>&__container {
+		&>.footer-start-carreiras__container--menu {
+			display: grid;
+			grid-template-columns: repeat(3, 1fr);
+			grid-gap: 40px;
+			margin-bottom: 40px;
+
+			@include responsive(767px) {
+				grid-template-columns: 1fr;
+			}
+
+			&>.footer-start-carreiras__container--menu-left {
+				text-align: left;
+
+				&>img {
+					object-fit: contain;
+					object-position: center;
+					height: 40px;
+					width: auto;
+					margin-bottom: 16px;
+				}
+
+				&>p {
+					color: rgba(255, 255, 255, 0.5);
+					font-size: 14px;
+					line-height: 1.42;
+					max-width: 320px;
+				}
+			}
+
+			&>.footer-start-carreiras__container--menu-links {
+				text-align: left;
+
+				&>h4 {
+					color: rgba(255, 255, 255, 1);
+					font-size: 14px;
+					font-weight: 600;
+					line-height: 1.42;
+					text-transform: uppercase;
+					letter-spacing: 0.05em;
+					margin-bottom: 16px;
+				}
+
+				&>ul {
+					margin-block-start: 10px;
+					margin-block-end: 10px;
+
+					&>li {
+						color: rgba(255, 255, 255, 0.5);
+						font-size: 14px;
+						line-height: 1.42;
+						transition: color 0.2s;
+						margin-bottom: 10px;
+
+						&>a {
+							color: rgba(255, 255, 255, 0.5);
+							font-size: 14px;
+							line-height: 1.42;
+							transition: color 0.2s;
+
+							&:hover {
+								color: #00B4D8;
+							}
+						}
+					}
+				}
+			}
+		}
+
+		&>.footer-start-carreiras__container--copyright {
+			padding-top: 32px;
+			border-top: 1px solid rgba(255, 255, 255, 0.08);
+			flex-direction: column;
+			align-items: flex-start;
+
+			@include responsive(767px) {
+				@include flex(row, center, space-between, 16px);
+			}
+
+			&>p {
+				color: rgba(255, 255, 255, 0.35);
+				font-size: 12px;
+				line-height: row;
+			}
+		}
+	}
+}

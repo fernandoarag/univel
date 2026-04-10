@@ -1,0 +1,992 @@
+@import "../main/variables";
+@import "../main/mixins";
+@import "../main/patterns";
+@import "../main/animations";
+@import "../components/contact-blog";
+@import "../../css/libs/swiper/swiper.min.css";
+
+.s-hero {
+	padding: 8rem 0 4rem;
+	.container {
+		display: grid;
+		grid-template-columns: 72.9rem auto;
+		gap: 2.4rem;
+	}
+
+	&__post {
+		padding: 4rem;
+		position: relative;
+		overflow: hidden;
+		border-radius: 1.6rem;
+		&::after {
+			position: absolute;
+			content: "";
+			inset: 0;
+			width: 100%;
+			height: 100%;
+			background: linear-gradient(
+				180deg,
+				rgba(28, 31, 37, 0) 0%,
+				rgba(28, 31, 37, 0.5) 49.78%,
+				rgba(28, 31, 37, 0.9) 100%
+			);
+			pointer-events: none;
+		}
+
+		&__content {
+			position: relative;
+			z-index: z("content");
+			@include flex(column, flex-start, flex-start);
+			height: 100%;
+		}
+
+		&__image {
+			position: absolute;
+			inset: 0;
+			width: 100%;
+			height: 100%;
+
+			img {
+				transition: 0.3s ease;
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+			}
+		}
+
+		&__title {
+			color: $neutral-100;
+			@extend %heading-20-regular;
+			margin: 1.6rem 0 2.4rem;
+			transition: 0.3s ease;
+		}
+
+		&--highlight {
+			grid-row: 1/3;
+			padding-top: 26.6rem;
+			height: 55.2rem;
+
+			h1 {
+				@extend %heading-32-regular;
+				color: $neutral-100;
+				margin: 1.6rem 0 2.4rem;
+				max-width: 52.9rem;
+				transition: 0.3s ease;
+			}
+		}
+
+		&__category {
+			border-radius: 1.6rem;
+			background: $pos-graduacao-mestrado-blue-400;
+			backdrop-filter: blur(2px);
+			padding: 0.8rem 1.6rem;
+			display: block;
+			width: 100%;
+			max-width: fit-content;
+			color: $neutral-100;
+			@extend %hat-12;
+		}
+
+		&__info {
+			@include flex(row, center, flex-start);
+			margin-top: auto;
+		}
+
+		&__date,
+		&__readtime {
+			@include flex(row, center, flex-start, 0.8rem);
+			color: $institucional-100;
+			@extend %body-16-regular;
+		}
+
+		&__readtime {
+			margin-left: 2rem;
+			padding-left: 2rem;
+			position: relative;
+
+			&::before {
+				position: absolute;
+				top: 50%;
+				transform: translateY(-50%);
+				content: "";
+				width: 0.6rem;
+				height: 0.6rem;
+				background: $institucional-300;
+				border-radius: 50%;
+				left: 0;
+			}
+		}
+
+		&__arrow {
+			position: absolute;
+			bottom: 0;
+			right: 0;
+			width: 4.8rem;
+			height: 4.8rem;
+			border-radius: 50%;
+			background: rgba(255, 255, 255, 0.3);
+			backdrop-filter: blur(2px);
+			@extend %center;
+		}
+
+		&:hover {
+			h1,
+			h2 {
+				text-decoration: underline;
+			}
+
+			> picture {
+				img {
+					transform: scale(1.2);
+				}
+			}
+		}
+	}
+	@include responsive(1050px) {
+		.container {
+			grid-template-columns: 60rem auto;
+		}
+	}
+	@include responsive(920px) {
+		.container {
+			grid-template-columns: 40rem auto;
+		}
+		&__post {
+			&--highlight {
+				padding-top: 11rem;
+				h1 {
+					font-size: 3.2rem;
+				}
+			}
+			&__arrow {
+				display: none;
+			}
+		}
+	}
+	@include responsive(769px) {
+		.container {
+			grid-template-columns: repeat(1, 1fr);
+		}
+		&__post {
+			&--highlight {
+				height: auto;
+			}
+			&__title {
+				margin-top: 3.4rem;
+			}
+			&__arrow {
+				display: none;
+			}
+			&__info {
+				@include flex(column, flex-start, flex-start, 1rem);
+			}
+			&__readtime {
+				margin-left: 0;
+				padding-left: 0;
+
+				&::before {
+					display: none;
+				}
+			}
+		}
+	}
+	@include responsive(450px) {
+		&__post {
+			&--highlight {
+				h1 {
+					font-size: 2.2rem;
+				}
+			}
+		}
+	}
+}
+
+.s-categories {
+	border-top: 1px solid $neutral-300;
+	border-bottom: 1px solid $neutral-300;
+
+	.container {
+		@include flex(row, center, space-between);
+	}
+
+	&__link {
+		color: $neutral-700;
+		@extend %body-16-regular;
+		padding: 1.8rem 0;
+		position: relative;
+		translate: 0.3s ease;
+
+		&:hover {
+			color: $institucional-300;
+		}
+
+		&--all {
+			color: $institucional-300;
+
+			&::after {
+				position: absolute;
+				content: "";
+				width: 100%;
+				height: 0.2rem;
+				background: $institucional-300;
+				left: 0;
+				bottom: 0;
+			}
+		}
+	}
+
+	@include responsive(991px) {
+		overflow-x: auto;
+		scrollbar-width: none;
+		.container {
+			gap: 3rem;
+			width: max-content;
+		}
+	}
+}
+
+.s-last {
+	padding: 8rem 0 13.2rem;
+	.container {
+		@include flex(row, stretch, flex-start, 7.2rem);
+	}
+
+	&__content {
+		width: 100%;
+	}
+	&__header {
+		@include flex(row, center, space-between);
+		margin-bottom: 6.5rem;
+	}
+	&__title {
+		@extend %title;
+	}
+
+	&__link {
+		@extend %button-link-blue-medium;
+	}
+
+	&__grid {
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		gap: 7.2rem 3.2rem;
+	}
+
+	&__post {
+		display: block;
+		max-width: 36.8rem;
+
+		&:hover {
+			&:nth-of-type(1) {
+				img {
+					transform: scale(1.1);
+				}
+			}
+
+			h3 {
+				text-decoration: underline;
+			}
+		}
+		&__image {
+			width: 100%;
+			height: 20rem;
+			border-radius: 1.6rem;
+			overflow: hidden;
+			margin-bottom: 2.4rem;
+
+			img {
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+				transition: 0.3s ease;
+			}
+		}
+
+		&__category {
+			color: $institucional-300;
+			@extend %body-14-semibold;
+			display: block;
+			margin-bottom: 0.8rem;
+			text-transform: uppercase;
+		}
+
+		&__title {
+			color: $neutral-900;
+			@extend %heading-20-regular;
+			margin-bottom: 1.6rem;
+			transition: 0.3s ease;
+		}
+
+		&__info {
+			@include flex(row, center, flex-start);
+		}
+		&__date,
+		&__readtime {
+			@include flex(row, center, flex-start, 0.8rem);
+
+			span {
+				color: $neutral-600;
+				@extend %body-14-regular;
+			}
+		}
+
+		&__date {
+			padding-right: 3.8rem;
+			position: relative;
+
+			&::after {
+				position: absolute;
+				content: "";
+				top: 50%;
+				transform: translateY(-50%);
+				right: 1.6rem;
+				width: 0.6rem;
+				height: 0.6rem;
+				border-radius: 50%;
+				background: $institucional-200;
+			}
+		}
+	}
+
+	&__banner {
+		width: 35.8rem;
+		height: 88.4rem;
+		position: relative;
+		overflow: hidden;
+		display: block;
+
+
+		picture {
+			position: absolute;
+			inset: 0;
+			width: 100%;
+			height: 100%;
+
+			img {
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+				border-radius: 0.8rem;
+			}
+		}
+	}
+
+	&__mobile {
+		display: none;
+	}
+
+	@include responsive(991px) {
+		padding: 8rem 0;
+		.container {
+			@include flex(column, flex-start, flex-start, 7.2rem);
+		}
+		&__post {
+			max-width: 100%;
+		}
+
+	}
+	@include responsive(600px) {
+		&__header {
+			@include flex(column, flex-start, flex-start);
+			margin-bottom: 4rem;
+			a {
+				margin-top: 2.4rem;
+			}
+		}
+		&__grid {
+			grid-template-columns: repeat(1, 1fr);
+			gap: 7.2rem 3.2rem;
+		}
+
+		&__banner {
+			width: 100%;
+			height: auto;
+
+			picture {
+				position: initial;
+			}
+
+		}
+
+		&__mobile {
+			display: block;
+		}
+
+		&__full {
+			display: none;
+		}
+
+	}
+}
+
+.s-videos {
+	padding: 10.4rem 0;
+	background: $neutral-200;
+
+	&__heading {
+		@include flex(row, center, space-between);
+		margin-bottom: 6.6rem;
+	}
+
+	&__title {
+		@extend %title;
+	}
+
+	&__link {
+		@include flex(row, center, flex-start, 0.8rem);
+		height: 4.8rem;
+		padding: 0.8rem 2rem;
+		border-radius: 0.8rem;
+		background: $neutral-100;
+		color: $neutral-900;
+		@extend %body-16-regular;
+	}
+
+	&__post {
+		display: block;
+		max-width: 36.8rem;
+
+		&:hover {
+			.s-videos__post__icon {
+				img {
+					transform: scale(1.1);
+				}
+			}
+
+			h3 {
+				text-decoration: underline;
+			}
+		}
+		&__image {
+			width: 100%;
+			min-width: 36.8rem;
+			height: 20rem;
+			border-radius: 1.6rem;
+			overflow: hidden;
+			margin-bottom: 2.4rem;
+			@extend %center;
+
+			> picture {
+				width: 100%;
+				height: 100%;
+				.thumb {
+					width: 100%;
+					height: 100%;
+					object-fit: cover;
+					transition: 0.3s ease;
+				}
+			}
+		}
+
+		&__icon {
+			position: absolute;
+			z-index: z("element");
+			img {
+				transition: 0.3s ease;
+			}
+		}
+		&__category {
+			color: $institucional-300;
+			@extend %body-14-semibold;
+			display: block;
+			margin-bottom: 0.8rem;
+			text-transform: uppercase;
+		}
+
+		&__title {
+			color: $neutral-900;
+			@extend %heading-20-regular;
+			margin-bottom: 1.6rem;
+			transition: 0.3s ease;
+		}
+
+		&__info {
+			@include flex(row, center, flex-start);
+		}
+		&__date {
+			@include flex(row, center, flex-start, 0.8rem);
+
+			span {
+				color: $neutral-600;
+				@extend %body-14-regular;
+			}
+		}
+	}
+
+	&__bullets {
+		@include flex(row, center, flex-start, 0.8rem);
+		margin-right: 2.4rem;
+		span {
+			max-width: 0.6rem;
+			height: 0.6rem;
+
+			&.swiper-pagination-bullet-active {
+				background-color: $institucional-300;
+			}
+		}
+	}
+
+	&__controller {
+		margin-top: 6.4rem;
+		@include flex(row, center, space-between);
+	}
+
+	&__slidecontrol {
+		@include flex(row, center, flex-start, 0.8rem);
+
+		&__button {
+			transition: 0.3s ease;
+			&.swiper-button-disabled {
+				filter: grayscale(100%);
+				pointer-events: none;
+				opacity: 0.5;
+			}
+		}
+	}
+
+	&__slide {
+		width: 100%;
+
+		.swiper-slide {
+			width: 100%;
+			max-width: fit-content;
+		}
+	}
+
+	@include responsive(600px) {
+		padding: 8rem 0;
+
+		&__heading {
+			flex-direction: column;
+			align-items: flex-start;
+			margin-bottom: 4.8rem;
+		}
+
+		&__title {
+			margin-bottom: 5rem;
+		}
+
+		&__controller {
+			margin-top: 4.8rem;
+		}
+	}
+}
+
+.s-materials {
+	padding: 14.4rem 0 12rem;
+	background: $pos-graduacao-mestrado-blue-500;
+	position: relative;
+
+	&::after {
+		position: absolute;
+		bottom: 0;
+		right: 0;
+		content: "";
+		background: url("../../assets/svg/bg-materiais-home.svg") no-repeat
+			center/contain;
+		width: 96rem;
+		height: 36.2rem;
+	}
+
+	&__line {
+		position: absolute;
+		width: 100%;
+		height: 3.2rem;
+		top: 0;
+		left: 0;
+		height: 3.2rem;
+		background: $institucional-200;
+
+		&--second {
+			top: 3.2rem;
+			background: $institucional-300;
+		}
+	}
+
+	&__heading {
+		@include flex(row, center, space-between);
+		margin-bottom: 6.6rem;
+	}
+
+	&__title {
+		@extend %title;
+		color: $neutral-100;
+	}
+
+	&__link {
+		@extend %button-link-blue-medium;
+		color: $neutral-100;
+
+		.arrow {
+			color: $institucional-200;
+		}
+	}
+
+	&__content {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		width: 100%;
+		gap: 4.8rem;
+		position: relative;
+		z-index: z("content");
+	}
+
+	&__post {
+		display: block;
+		max-width: 36.8rem;
+
+		&:hover {
+			.s-materials__post__bg {
+				img {
+					transform: scale(1.1);
+				}
+			}
+
+			h3 {
+				text-decoration: underline;
+			}
+		}
+		&__image {
+			width: 100%;
+			height: 20rem;
+			border-radius: 1.6rem;
+			overflow: hidden;
+			margin-bottom: 2.4rem;
+			@extend %center;
+		}
+
+		&__bg {
+			img {
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+				transition: 0.3s ease;
+			}
+		}
+
+		&__category {
+			color: $institucional-200;
+			@extend %body-14-semibold;
+			display: block;
+			margin-bottom: 0.8rem;
+			text-transform: uppercase;
+		}
+
+		&__title {
+			color: $neutral-100;
+			@extend %heading-20-regular;
+			margin-bottom: 1.6rem;
+			transition: 0.3s ease;
+		}
+
+		&__date {
+			@include flex(row, center, flex-start, 0.8rem);
+
+			span {
+				color: $institucional-100;
+				@extend %body-14-regular;
+			}
+		}
+	}
+
+	@include responsive(991px) {
+		&__content {
+			grid-template-columns: repeat(1, 1fr);
+		}
+		&__post {
+			max-width: 100%;
+			width: 100%;
+			&__image {
+				width: 100%;
+				height: 25rem;
+			}
+			&__bg {
+				width: 100%;
+				height: 100%;
+			}
+		}
+	}
+
+	@include responsive(600px) {
+		padding: 8rem 0;
+
+		&__heading {
+			flex-direction: column;
+			align-items: flex-start;
+			margin-bottom: 4.8rem;
+		}
+
+		&__title {
+			margin-bottom: 5rem;
+		}
+
+		&__post {
+			&__image {
+				height: 15rem;
+			}
+		}
+	}
+}
+
+.s-cast {
+	padding-top: 7.4rem;
+	.container {
+		background: $neutral-200;
+		padding: 6.4rem;
+		border-radius: 2.4rem;
+		max-width: 134.4rem;
+	}
+
+	&__heading {
+		@include flex(row, center, space-between);
+		margin-bottom: 6.6rem;
+	}
+
+	&__title {
+		@extend %title;
+	}
+
+	&__link {
+		@extend %button-link-blue-medium;
+		color: $neutral-700;
+
+		.arrow {
+			color: $institucional-300;
+		}
+	}
+
+	&__content {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		width: 100%;
+		gap: 4.8rem;
+		position: relative;
+		z-index: z("content");
+	}
+
+	&__post {
+		display: block;
+		max-width: 36.8rem;
+
+		&:hover {
+			.s-cast__post__bg {
+				img {
+					transform: scale(1.1);
+				}
+			}
+
+			h3 {
+				text-decoration: underline;
+			}
+		}
+		&__image {
+			width: 100%;
+			height: 20rem;
+			border-radius: 1.6rem;
+			overflow: hidden;
+			margin-bottom: 2.4rem;
+			@extend %center;
+		}
+
+		&__bg {
+			img {
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+				transition: 0.3s ease;
+			}
+		}
+
+		&__category {
+			color: $institucional-300;
+			@extend %body-14-semibold;
+			display: block;
+			margin-bottom: 0.8rem;
+			text-transform: uppercase;
+		}
+
+		&__title {
+			@extend %heading-20-regular;
+			color: $neutral-900;
+			margin-bottom: 1.6rem;
+			transition: 0.3s ease;
+		}
+
+		&__date {
+			@include flex(row, center, flex-start, 0.8rem);
+
+			span {
+				color: $neutral-700;
+				@extend %body-14-regular;
+			}
+		}
+	}
+
+	@include responsive(991px) {
+		.container {
+			padding: 6.4rem 3.2rem;
+		}
+		&__content {
+			grid-template-columns: repeat(1, 1fr);
+		}
+		&__post {
+			max-width: 100%;
+			width: 100%;
+			&__image {
+				width: 100%;
+				height: 20rem;
+			}
+			&__bg {
+				width: 100%;
+				height: 100%;
+			}
+		}
+	}
+
+	@include responsive(600px) {
+		padding: 8rem 0;
+
+		&__heading {
+			flex-direction: column;
+			align-items: flex-start;
+			margin-bottom: 4.8rem;
+		}
+
+		&__title {
+			margin-bottom: 5rem;
+		}
+		&__post {
+			&__image {
+				height: 15rem;
+			}
+		}
+	}
+}
+
+.s-instagram {
+	padding: 15.2rem 0 10.4rem;
+
+	&__heading {
+		@include flex(row, center, space-between);
+		margin-bottom: 5.8rem;
+	}
+
+	&__title {
+		@extend %title;
+	}
+
+	&__link {
+		padding: 0.8rem 2rem;
+		@include flex(row, center, flex-start, 0.8rem);
+		border-radius: 0.8rem;
+		background: $neutral-200;
+		color: $neutral-900;
+		@extend %body-16-regular;
+	}
+
+	&__bullets {
+		@include flex(row, center, flex-start, 0.8rem);
+		margin-right: 2.4rem;
+		span {
+			max-width: 0.6rem;
+			height: 0.6rem;
+
+			&.swiper-pagination-bullet-active {
+				background-color: $institucional-300;
+			}
+		}
+	}
+
+	&__controller {
+		margin-top: 6.4rem;
+		@include flex(row, center, space-between);
+	}
+
+	&__slidecontrol {
+		@include flex(row, center, flex-start, 0.8rem);
+
+		&__button {
+			transition: 0.3s ease;
+			&.swiper-button-disabled {
+				filter: grayscale(100%);
+				pointer-events: none;
+				opacity: 0.5;
+			}
+		}
+	}
+
+	&__feed {
+		width: 100%;
+
+		.swiper-slide {
+			width: 100%;
+			max-width: fit-content;
+		}
+	}
+
+	&__card {
+		padding: 2.4rem;
+		border-radius: 1.6rem;
+		border: 1px solid $neutral-300;
+		display: block;
+		width: 100%;
+		max-width: 38.4rem;
+		background: $neutral-100;
+		transition: 0.3s ease;
+		height: fit-content;
+
+		&__thumb {
+			width: 100%;
+			height: auto;
+			aspect-ratio: 1/1;
+
+			img {
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+				border-radius: 0.8rem;
+			}
+		}
+		&__icons {
+			@include flex(row, center, flex-start, 1.2rem);
+			margin: 1.6rem 0 2.4rem;
+
+			picture {
+				&:last-child {
+					margin-left: auto;
+				}
+			}
+		}
+
+		&__title {
+			color: $neutral-900;
+			@extend %body-16-semibold;
+		}
+
+		&__text {
+			color: $neutral-800;
+			@extend %body-16-regular;
+		}
+
+		&:hover {
+			border-color: $institucional-300;
+			box-shadow: 0px 50px 52.2px -23px rgba(44, 53, 67, 0.1);
+		}
+	}
+
+	@include responsive(991px) {
+		padding: 0 0 6.4rem;
+		&__heading {
+			@include flex(column, flex-start, flex-start);
+			margin-bottom: 5.8rem;
+		}
+	}
+
+	@include responsive(769px) {
+		&__heading {
+			a {
+				margin-top: 3rem;
+			}
+		}
+	}
+}

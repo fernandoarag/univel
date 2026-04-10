@@ -1,0 +1,157 @@
+@import "../utils";
+@import "../../../../scss/main/mixins";
+
+.section-hero-banner {
+	position: relative;
+	display: flex;
+	align-items: center;
+	padding-top: 7.6rem;
+	background:
+		linear-gradient(135deg, rgb(11, 29, 66) 0%,
+			rgb(18, 43, 94) 30%,
+			rgb(26, 58, 122) 50%,
+			rgb(14, 107, 143) 75%,
+			rgb(0, 180, 216) 100%);
+	min-height: 85vh;
+	overflow: clip;
+
+	&>&__overlay {
+		position: absolute;
+		inset: 0;
+		opacity: 0.3;
+		background-size: cover;
+		background-position: center center;
+		width: 100%;
+	}
+
+	&>&__wave {
+		position: absolute;
+		bottom: 0;
+		left: 0;
+		right: 0;
+		height: 120px;
+		width: 100%;
+		z-index: 1;
+	}
+
+	&>&__curved-line {
+		position: absolute;
+		top: 0;
+		right: 0;
+		height: 400px;
+		width: 600px;
+		opacity: 0.2;
+		z-index: 1;
+	}
+
+	&>&__curved-line-2 {
+		position: absolute;
+		bottom: 80px;
+		left: 0;
+		height: 300px;
+		width: 400px;
+		opacity: 0.15;
+		z-index: 1;
+	}
+
+	/* Container */
+	&>&__container {
+		position: relative;
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		grid-gap: 4.8rem;
+		align-items: center;
+		width: 100%;
+		z-index: 10;
+
+		@include responsive(1023px) {
+			grid-template-columns: 1fr;
+			grid-gap: 3.2rem;
+		}
+
+		&>.section-hero-banner__container--text {
+			text-align: left;
+			opacity: 1;
+			transform: none;
+
+			&>h1,
+			&>h1>span {
+				font-size: 6rem;
+				line-height: 1.2;
+				font-weight: bold;
+				margin-bottom: 2.4rem;
+				color: white;
+
+				@include responsive(1023px) {
+					grid-gap: 4.8rem;
+				}
+
+				@include responsive(767px) {
+					font-size: 3.6rem;
+				}
+
+				&>span {
+					color: $start-carreiras-blue-300;
+				}
+			}
+
+			&>p {
+				font-size: 2.0rem;
+				color: rgba(255, 255, 255, .8);
+				font-weight: 300;
+				line-height: 1.625;
+				margin-bottom: 3.2rem;
+				max-width: 512px;
+
+				@include responsive(767px) {
+					font-size: 1.8rem;
+				}
+			}
+
+			&>a.button-primary-start-carreiras {
+				font-size: 16px;
+				padding: 14px 32px;
+			}
+		}
+
+		&>.section-hero-banner__container--image {
+			display: flex;
+			justify-content: flex-end;
+			opacity: 1;
+			transform: none;
+			transition-duration: 0.8s;
+			transition-delay: 0.3s;
+			transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+
+			@include responsive(1023px) {
+				display: none;
+				justify-content: center;
+			}
+
+			&>div {
+				position: relative;
+
+				&>div {
+					position: absolute;
+					inset: 0;
+					background: #00b4d833;
+					border-radius: 3.40282e38px;
+					filter: blur(80px);
+					transform: scale(150%);
+				}
+
+				&>img {
+					position: relative;
+					filter: drop-shadow(rgba(0, 180, 216, 0.3) 0px 0px 40px);
+					height: 100%;
+					min-width: 384px;
+					width: 100%;
+
+					@include responsive(1279px) {
+						min-width: 288px;
+					}
+				}
+			}
+		}
+	}
+}

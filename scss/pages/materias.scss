@@ -1,0 +1,227 @@
+@import "../main/variables";
+@import "../main/mixins";
+@import "../main/patterns";
+@import "../main/animations";
+@import "../components/contact-blog";
+
+.s-categories {
+	padding-top: 11.2rem;
+
+	&__content {
+		border-top: 1px solid $neutral-300;
+		border-bottom: 1px solid $neutral-300;
+	}
+
+	.container {
+		@include flex(row, center, space-between);
+	}
+
+	&__link {
+		color: $neutral-700;
+		@extend %body-16-regular;
+		padding: 1.8rem 0;
+		position: relative;
+		translate: 0.3s ease;
+
+		&:hover {
+			color: $institucional-300;
+		}
+
+		&--all {
+			color: $institucional-300;
+
+			&::after {
+				position: absolute;
+				content: "";
+				width: 100%;
+				height: 0.2rem;
+				background: $institucional-300;
+				left: 0;
+				bottom: 0;
+			}
+		}
+	}
+
+	@include responsive(991px) {
+		overflow-x: auto;
+		scrollbar-width: none;
+		.container {
+			gap: 3rem;
+			width: max-content;
+		}
+	}
+}
+
+.s-results {
+	padding: 10.4rem 0;
+	border-bottom: 1px solid $neutral-300;
+
+	&__header {
+		@include flex(row, center, space-between);
+		margin-bottom: 5.7rem;
+	}
+
+	&__title {
+		@extend %heading-24-regular;
+		position: relative;
+
+		&::after {
+			position: absolute;
+			width: 5.6rem;
+			height: 0.2rem;
+			background: $institucional-300;
+			content: "";
+			left: 0;
+			bottom: -1rem;
+		}
+	}
+
+	&__order {
+		@include flex(row, center, flex-start);
+
+		span {
+			@extend %body-16-regular;
+			color: $neutral-700;
+			margin-left: 0.8rem;
+			margin-right: 2rem;
+		}
+
+		strong {
+			@extend %body-16-regular;
+			color: $neutral-800;
+			margin-left: 0.4rem;
+		}
+	}
+	&__grid {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 3.2rem;
+	}
+
+	&__post {
+		display: block;
+		max-width: 36.8rem;
+
+		&:hover {
+			img {
+				&.thumb {
+					transform: scale(1.1);
+				}
+			}
+
+			h3 {
+				text-decoration: underline;
+			}
+		}
+		&__image {
+			width: 100%;
+			height: 20rem;
+			border-radius: 1.6rem;
+			overflow: hidden;
+			margin-bottom: 2.4rem;
+
+			img {
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+				transition: 0.3s ease;
+			}
+		}
+
+		&__category {
+			color: $institucional-300;
+			@extend %body-14-semibold;
+			display: block;
+			margin-bottom: 0.8rem;
+			text-transform: uppercase;
+		}
+
+		&__title {
+			color: $neutral-900;
+			@extend %heading-20-regular;
+			margin-bottom: 1.6rem;
+			transition: 0.3s ease;
+		}
+
+		&__info {
+			@include flex(row, center, flex-start);
+		}
+		&__date,
+		&__readtime {
+			@include flex(row, center, flex-start, 0.8rem);
+
+			span {
+				color: $neutral-600;
+				@extend %body-14-regular;
+			}
+		}
+
+		&__date {
+			padding-right: 3.8rem;
+			position: relative;
+
+			&::after {
+				position: absolute;
+				content: "";
+				top: 50%;
+				transform: translateY(-50%);
+				right: 1.6rem;
+				width: 0.6rem;
+				height: 0.6rem;
+				border-radius: 50%;
+				background: $institucional-200;
+			}
+		}
+	}
+
+	&__pagination {
+		margin-top: 6.6rem;
+		ul {
+			@include flex(row, center, center, 2.4rem);
+		}
+
+		a {
+			@extend %body-16-semibold;
+			color: $neutral-400;
+			transition: 0.3s ease;
+
+			&:hover {
+				color: $institucional-300;
+			}
+		}
+
+		span {
+			@extend %body-16-semibold;
+			color: $institucional-300;
+			padding: 0.6rem 0.8rem;
+			border-radius: 0.8rem;
+			background: $neutral-200;
+
+			&.dots {
+				background: transparent;
+			}
+		}
+	}
+
+	@include responsive(991px) {
+		padding-top: 6.4rem;
+
+		&__grid {
+			grid-template-columns: repeat(2, 1fr);
+		}
+		&__post {
+			max-width: 100%;
+		}
+	}
+	@include responsive(769px) {
+		&__header {
+			@include flex(column, flex-start, flex-start, 2.4rem);
+		}
+		&__order {
+			margin-top: 2.4rem;
+		}
+		&__grid {
+			grid-template-columns: repeat(1, 1fr);
+		}
+	}
+}

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" fill="none">
+  <path d="M5 11C5 7.68629 7.68629 5 11 5H49.6877C51.2382 5 52.7284 5.6002 53.8461 6.6748L71.1584 23.3196C72.335 24.4508 73 26.0126 73 27.6448V85C73 88.3137 70.3137 91 67 91H11C7.68629 91 5 88.3137 5 85V11Z" fill="#ECF7FF"/>
+  <circle cx="58.9736" cy="50.9736" r="19.5002" transform="rotate(-45 58.9736 50.9736)" fill="white" fill-opacity="0.8" stroke="#E7216C" stroke-width="4.80288"/>
+  <rect x="69.7188" y="65.708" width="5.64019" height="24.2215" rx="2.82009" transform="rotate(-45 69.7188 65.708)" fill="#E7216C"/>
+  <rect x="51.3438" y="45.6711" width="3.40547" height="19.1677" rx="1.60435" transform="rotate(-45 51.3438 45.6711)" fill="#00A4DB"/>
+  <rect x="64.8145" y="43.2673" width="3.39314" height="19.1677" rx="1.60435" transform="rotate(45 64.8145 43.2673)" fill="#00A4DB"/>
+</svg>

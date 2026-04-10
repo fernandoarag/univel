@@ -1,0 +1,310 @@
+@import "../main/variables";
+@import "../main/mixins";
+@import "../main/patterns";
+@import "../main/animations";
+@import "../components/contact-blog";
+
+.s-hero {
+	padding-top: 9rem;
+
+	&__header {
+		width: calc(100% - 6.4rem);
+		height: 19.2rem;
+		background: url("../../assets/svg/bg-materiais.svg") no-repeat
+			center/cover;
+		margin: 0 auto;
+		border-radius: 1.6rem;
+		overflow: hidden;
+		margin-bottom: 5.6rem;
+
+		.container {
+			@include flex(row, flex-end, flex-start);
+			height: 100%;
+			padding-bottom: 4.2rem;
+			position: relative;
+
+			&::before {
+				position: absolute;
+				content: "";
+				width: 96.7rem;
+				height: 19.2rem;
+				background: url("../../assets/svg/materiais-right.svg")
+					no-repeat center center;
+				left: -28rem;
+				bottom: 0;
+				pointer-events: none;
+			}
+
+			&::after {
+				position: absolute;
+				content: "";
+				width: 96.7rem;
+				height: 19.2rem;
+				background: url("../../assets/svg/materiais-left.svg") no-repeat
+					center center;
+				right: -28rem;
+				bottom: 0;
+				pointer-events: none;
+			}
+		}
+	}
+
+	&__title {
+		@extend %heading-32-regular;
+		color: $neutral-100;
+		position: relative;
+		z-index: 2;
+		&::after {
+			position: absolute;
+			width: 5.6rem;
+			height: 0.2rem;
+			background: $institucional-300;
+			content: "";
+			left: 0;
+			bottom: -1rem;
+		}
+	}
+}
+
+.s-results {
+	padding: 8rem 0 12rem;
+
+	&__breadcrumb {
+		@include flex(row, center, flex-start, 1.6rem);
+		margin-bottom: 3.2rem;
+
+		&__home {
+			@include flex(row, center, flex-start, 0.8rem);
+			span {
+				color: $neutral-600;
+				@extend %body-16-regular;
+			}
+		}
+
+		> span {
+			color: $neutral-600;
+			@extend %body-16-regular;
+		}
+
+		strong {
+			color: $neutral-900;
+			@extend %body-16-regular;
+		}
+	}
+
+	&__main {
+		@include flex(row, flex-start, flex-start, 7.2rem);
+	}
+
+	&__filters {
+		display: flex;
+		width: 100%;
+		max-width: 34.4rem;
+		padding: 4rem;
+		border-radius: 2.4rem;
+		border: 1px solid rgba(228, 231, 236, 0.8);
+		background: $neutral-100;
+		box-shadow: 0px 26px 40px -12px rgba(0, 0, 0, 0.06);
+		@include flex(column, flex-start, flex-start);
+		h2 {
+			@extend %body-20-semibold;
+			color: $neutral-800;
+			font-weight: 500;
+			margin-bottom: 3.2rem;
+		}
+
+		&__button {
+			width: 100%;
+			@include flex(row, center, flex-start);
+			color: $neutral-800;
+			@extend %body-16-regular;
+			transition: 0.3s ease;
+			&:not(:last-child) {
+				margin-bottom: 2rem;
+			}
+
+			> span {
+				width: 2rem;
+				height: 2rem;
+				border-radius: 50%;
+				border: 1px solid $neutral-800;
+				margin-right: 2.4rem;
+				position: relative;
+				&::after {
+					position: absolute;
+					content: "";
+					top: 50%;
+					left: 50%;
+					width: calc(100% - 0.4rem);
+					height: calc(100% - 0.4rem);
+					transform: scale(0) translate(-50%, -50%);
+					background: $institucional-300;
+					border-radius: 50%;
+				}
+			}
+
+			svg {
+				margin-right: 1.2rem;
+			}
+
+			small {
+				@extend %body-16-regular;
+				margin-left: auto;
+			}
+
+			&:hover {
+				color: $institucional-300;
+			}
+
+			&--active {
+				color: $institucional-300;
+
+				> span {
+					border-color: $institucional-300;
+
+					&::after {
+						transform: scale(1) translate(-50%, -50%);
+					}
+				}
+			}
+		}
+	}
+
+	&__grid {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 3.2rem;
+	}
+
+	&__post {
+		display: block;
+		max-width: 36.8rem;
+
+		&:hover {
+			&:nth-of-type(1) {
+				img {
+					transform: scale(1.1);
+				}
+			}
+
+			h3 {
+				text-decoration: underline;
+			}
+		}
+		&__image {
+			width: 100%;
+			height: 20rem;
+			border-radius: 1.6rem;
+			overflow: hidden;
+			margin-bottom: 2.4rem;
+
+			img {
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+				transition: 0.3s ease;
+			}
+		}
+
+		&__category {
+			color: $institucional-300;
+			@extend %body-14-semibold;
+			display: block;
+			margin-bottom: 0.8rem;
+			text-transform: uppercase;
+		}
+
+		&__title {
+			color: $neutral-900;
+			@extend %heading-20-regular;
+			margin-bottom: 1.6rem;
+			transition: 0.3s ease;
+		}
+
+		&__info {
+			@include flex(row, center, flex-start);
+		}
+		&__date {
+			@include flex(row, center, flex-start, 0.8rem);
+
+			span {
+				color: $neutral-600;
+				@extend %body-14-regular;
+			}
+		}
+	}
+
+	&__showmore {
+		@extend %button-primary-small;
+		margin: 6.4rem auto 0;
+
+		.arrow {
+			transform: rotate(90deg);
+		}
+	}
+	@include responsive(991px) {
+		padding: 3rem 0 8rem 0;
+		&__content {
+			width: 100%;
+		}
+		&__main {
+			@include flex(column, flex-start, flex-start, 7.2rem);
+		}
+		&__filters {
+			max-width: 100%;
+		}
+		&__grid {
+			a {
+				max-width: 100%;
+			}
+		}
+	}
+
+	@include responsive(769px) {
+		&__grid {
+			grid-template-columns: repeat(1, 1fr);
+			a {
+				max-width: 100%;
+			}
+		}
+	}
+	@include responsive(600px) {
+		&__filters {
+			padding: 2rem;
+		}
+	}
+}
+
+.s-noresult {
+	padding: 10.4rem 0 12rem;
+
+	.container {
+		@include flex(column, center, center);
+	}
+
+	h2 {
+		margin: 3.2rem 0 1.6rem;
+		text-align: center;
+		color: $neutral-600;
+		@extend %heading-24-medium;
+		font-weight: 400;
+		span {
+			display: block;
+			font: inherit;
+			color: $pos-graduacao-mestrado-blue-400;
+			text-align: center;
+		}
+	}
+
+	p {
+		@extend %body-14-regular;
+		color: $neutral-700;
+		max-width: 30.8rem;
+		text-align: center;
+		margin-bottom: 4rem;
+	}
+
+	a {
+		@extend %button-primary-blue-small;
+	}
+}

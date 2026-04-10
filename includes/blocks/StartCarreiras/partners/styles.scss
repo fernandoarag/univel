@@ -1,0 +1,113 @@
+@import "../utils";
+@import "../../../../scss/main/mixins";
+
+.section-parceiros {
+	position: relative;
+	background: rgb(11, 29, 66);
+	padding-block-start: 96px;
+	padding-block-end: 96px;
+
+	@include responsive(767px) {
+		padding-block-start: 64px;
+		padding-block-end: 64px;
+	}
+
+	&>&__container {
+		position: relative;
+		z-index: 10;
+
+		&>.section-parceiros__container-title {
+			color: #FFFFFF;
+			text-align: left;
+			margin-bottom: 48px;
+
+			&>h2,
+			&>h2>span {
+				font-size: 30px;
+				font-size: 36px;
+				font-weight: bold;
+				margin-bottom: 16px;
+
+				&>span {
+					color: #00B4D8;
+				}
+			}
+
+			&>p {
+				color: rgba(255, 255, 255, 0.6);
+				font-size: 18px;
+				max-width: 672px;
+			}
+		}
+
+		&>.section-parceiros__container-parceiros {
+			@include flex(row, stretch, flex-start, 24px);
+			flex-wrap: wrap;
+
+			&>.section-parceiros__container-parceiros--parceiro {
+				@include flex(row, center, center);
+				background: rgba(255, 255, 255, .05);
+				border: 1px solid rgba(255, 255, 255, .08);
+				border-radius: 16px;
+				text-decoration: none;
+				transition: all .3s;
+				padding: 24px;
+				width: calc(100% / 6 - (24px * 5 / 6));
+
+				@include responsive(1440px) {
+					width: calc(100% / 5 - (24px * 4 / 5));
+				}
+
+				@include responsive(1280px) {
+					width: calc(100% / 3 - (24px * 2 / 3));
+				}
+
+				@include responsive(768px) {
+					width: calc(100% / 2 - (24px / 2));
+				}
+
+				@include responsive(500px) {
+					width: 100%;
+				}
+
+				&>img {
+					object-fit: contain;
+					object-position: center;
+					height: 40px;
+					width: auto;
+					opacity: 50%;
+					filter: grayscale(100%);
+					transition: all .3s;
+
+					@include responsive(767px) {
+						height: 32px;
+					}
+				}
+
+				&:hover {
+					background: rgba(255, 255, 255, .08);
+
+					&>img {
+						opacity: 100%;
+						filter: grayscale(0%);
+					}
+				}
+			}
+		}
+
+		&>.section-parceiros__container-cta {
+			margin-top: 48px;
+			text-align: center;
+
+			&>a.button-primary-start-carreiras {
+				font-size: 16px;
+				padding: 14px 32px;
+				transform: none !important;
+
+				&:hover {
+					box-shadow: 0 10px 15px -3px color-mix(in oklab, #00b4d866 100%, transparent) !important;
+				}
+			}
+		}
+	}
+}

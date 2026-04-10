@@ -1,0 +1,17 @@
+<svg width="292" height="441" viewBox="0 0 292 441" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="292" height="441" rx="24" fill="url(#paint0_linear_6877_16878)"/>
+<g filter="url(#filter0_f_6877_16878)">
+<ellipse cx="272" cy="454.5" rx="130" ry="86.5" fill="#FDDDA8"/>
+</g>
+<defs>
+<filter id="filter0_f_6877_16878" x="-8" y="218" width="560" height="473" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="75" result="effect1_foregroundBlur_6877_16878"/>
+</filter>
+<linearGradient id="paint0_linear_6877_16878" x1="72.6218" y1="441" x2="72.6218" y2="210.643" gradientUnits="userSpaceOnUse">
+<stop offset="0.382562" stop-color="#1C4468"/>
+<stop offset="1" stop-color="#1C4468" stop-opacity="0"/>
+</linearGradient>
+</defs>
+</svg>

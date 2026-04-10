@@ -1,0 +1,43 @@
+@import "../main/variables";
+@import "../main/mixins";
+@import "../main/patterns";
+
+.s-hero {
+	padding: 20rem 0;
+	background-color: $neutral-100;
+
+	.container {
+		@extend %container;
+		@include flex(column, center, center);
+	}
+
+	&__ilustra {
+		margin-bottom: 5rem;
+	}
+
+	&__description {
+		margin-bottom: 2.8rem;
+		text-align: center;
+		@extend %heading-24-regular;
+		color: $neutral-600;
+
+		strong {
+			@extend %heading-24-regular;
+			color: $pos-graduacao-mestrado-blue-300;
+		}
+	}
+
+	&__btn {
+		@extend %button-primary-medium;
+	}
+
+	@include responsive(600px) {
+		&__description {
+			font-size: 2rem;
+
+			strong {
+				font-size: 2rem;
+			}
+		}
+	}
+}

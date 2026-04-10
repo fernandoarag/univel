@@ -1,0 +1,268 @@
+.s-getintouch {
+	padding: 6.4rem 0 9.6rem;
+
+	.container {
+		position: relative;
+	}
+
+	&__box {
+		position: absolute;
+		width: 100%;
+		max-width: 121.6rem;
+		left: 50%;
+		transform: translateX(-50%);
+		height: 100%;
+		top: -6.4rem;
+		border-radius: 4rem;
+		pointer-events: none;
+		background: $institucional-100;
+
+		&--second {
+			top: -3.2rem;
+			background: $institucional-200;
+		}
+		@media (max-width: 1200px) {
+			max-width: calc(100% - 3rem);
+		}
+
+		@media (max-width: 1050px) {
+			max-width: calc(100% - 4.8rem);
+		}
+	}
+
+	&__main {
+		position: relative;
+		width: 100%;
+		inset: 0;
+		overflow: hidden;
+		border-radius: 4rem;
+		background: $pos-graduacao-mestrado-blue-500;
+		padding: 6.4rem;
+	}
+
+	&__content {
+		position: relative;
+		z-index: z("content");
+		@include flex(row, stretch, space-between, 8rem);
+	}
+
+	&__info {
+		@include flex(column, flex-start, flex-start);
+	}
+
+	&__helpcenter {
+		margin-top: auto;
+		display: grid;
+		grid-template-columns: repeat(3, 15.2rem);
+		gap: 2.4rem;
+	}
+
+	&__card {
+		width: 15.2rem;
+		height: 14.4rem;
+		padding: 2.4rem 2rem;
+		border-radius: 1.6rem;
+		background: $pos-graduacao-mestrado-blue-400;
+		@include flex(column, flex-start, flex-start);
+		border: 1px solid transparent;
+		transition: 0.3s ease;
+
+		&__text {
+			color: $neutral-100;
+			@extend %body-16-regular;
+			margin-top: auto;
+			max-width: 11.2rem;
+		}
+
+		&:hover {
+			border-color: $institucional-300;
+			picture {
+				filter: brightness(2);
+			}
+		}
+	}
+
+	&__cardtext {
+		@include flex(row, center, flex-start, 0.4rem);
+		color: $neutral-100;
+		@extend %body-16-regular;
+		height: 100%;
+
+		.arrow {
+			width: 100%;
+			max-width: 2.4rem;
+			color: $institucional-300;
+		}
+	}
+
+	&__forms {
+		width: 100%;
+		max-width: 48.8rem;
+	}
+
+	&__inputbox {
+		margin-bottom: 1.4rem;
+		label {
+			color: $neutral-100;
+			@extend %body-14-regular;
+			display: block;
+			margin-bottom: 0.8rem;
+		}
+
+		input, textarea {
+			&:not([type="checkbox"]) {
+				height: 4.8rem;
+				padding: 1rem 2rem;
+				width: 100%;
+				border-radius: 0.8rem;
+				border: 1px solid $pos-graduacao-mestrado-blue-300;
+				background: $pos-graduacao-mestrado-blue-400;
+				&::placeholder {
+					color: rgba($color: $neutral-100, $alpha: 0.4);
+					@extend %body-16-regular;
+				}
+				color: $neutral-100;
+				caret-color: $neutral-100;
+			}
+		}
+
+		textarea {
+			resize: none;
+			height: 9.5rem !important;
+		}
+
+		select {
+			background-color: $pos-graduacao-mestrado-blue-400;
+			background-image: url('../../assets/icons/icon-arrow-select.svg');
+			background-repeat: no-repeat;
+			background-position-x: 90%;
+			color: $neutral-100;
+			padding-right: 3rem;
+			height: 4.8rem;
+			padding: 1rem 2rem;
+			width: 100%;
+			border-radius: 0.8rem;
+			border: 1px solid $pos-graduacao-mestrado-blue-300;
+		}
+
+		&--terms {
+			margin-top: 2.4rem;
+			@include flex(row, center, flex-start, 0.8rem);
+
+			label {
+				margin-bottom: 0;
+			}
+			input {
+				appearance: auto;
+				accent-color: $institucional-300;
+			}
+		}
+	}
+
+	&__button {
+		@extend %button-primary-large;
+		max-width: 100%;
+		margin-top: 3.2rem;
+	}
+
+	&__ball {
+		width: 61.7rem;
+		height: 62.998rem;
+		border-radius: 50%;
+		opacity: 0.4;
+		background: $institucional-300;
+		filter: blur(100px);
+		position: absolute;
+		top: -47.7rem;
+		left: -41.7rem;
+		pointer-events: none;
+
+		&--second {
+			top: initial;
+			left: initial;
+			right: -24.1rem;
+			bottom: -53.4rem;
+		}
+
+		&--third {
+			width: 112.2rem;
+			height: 33.7rem;
+			bottom: -32.3rem;
+			left: 18.4rem;
+			right: initial;
+			top: initial;
+			border-radius: 112.2rem;
+			opacity: 1;
+		}
+	}
+
+	&__title {
+		@extend %title;
+		margin-bottom: 6.6rem;
+		color: $neutral-100;
+
+	}
+
+	&__text {
+		color: $neutral-100;
+		@extend %body-18-regular;
+		max-width: 50.4rem;
+		margin-bottom: 18rem;
+	}
+
+	@include responsive(1050px) {
+		&__content {
+			gap: 4rem;
+		}
+	}
+
+	@include responsive(991px) {
+		&__content {
+			flex-direction: column;
+		}
+
+		&__forms {
+			max-width: 100%;
+		}
+	}
+
+	@include responsive(600px) {
+		&__main {
+			padding: 4rem 2.4rem;
+		}
+
+		&__title {
+			font-size: 3.2rem;
+		}
+
+		&__text {
+			margin-bottom: 3.2rem;
+		}
+
+		&__helpcenter {
+			display: flex;
+			flex-direction: column;
+			gap: 2.4rem;
+			width: 100%;
+		}
+
+		&__content {
+			gap: 4rem;
+		}
+
+		&__card {
+			width: 100%;
+			padding: 2.4rem;
+			align-items: flex-start;
+			gap: 2.4rem;
+			height: auto;
+			flex-direction: row;
+
+			&__text {
+				br {
+					display: none;
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,451 @@
+@import "../main/mixins";
+
+%container {
+	max-width: 1246px;
+	padding: 0 1.5rem;
+	margin: 0 auto;
+	@media (max-width: 1050px) {
+		padding: 0px 2.4rem;
+	}
+}
+
+%cover {
+	overflow: hidden;
+	display: block;
+
+	& > img {
+		height: 100% !important;
+		width: 100% !important;
+		object-fit: cover;
+	}
+}
+
+%center {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+%font-title {
+	font-family: $font-title;
+	font-weight: 500;
+	line-height: 120%;
+}
+%font-body {
+	font-family: $font-text;
+	font-weight: 400;
+	line-height: 120%;
+}
+%hat-14 {
+	@extend %font-body;
+	font-size: 1.4rem;
+	font-weight: 600;
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+}
+%hat-12 {
+	@extend %font-body;
+	font-size: 1.2rem;
+	font-weight: 600;
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+}
+
+%heading-64-medium {
+	@extend %font-title;
+	font-size: 6.4rem;
+}
+
+%heading-40-regular {
+	@extend %font-title;
+	font-size: 4rem;
+	font-weight: 400 !important;
+
+	@include responsive(600px) {
+		font-size: 3.2rem;
+	}
+}
+%heading-48-medium {
+	@extend %font-title;
+	font-size: 4.8rem;
+}
+%heading-48-regular {
+	@extend %font-title;
+	font-size: 4.8rem;
+}
+%heading-32-regular {
+	@extend %font-title;
+	font-size: 3.2rem;
+}
+%heading-24-regular {
+	@extend %font-title;
+	font-size: 2.4rem;
+	font-weight: 400;
+}
+%heading-28-regular {
+	@extend %font-title;
+	font-size: 2.8rem;
+	font-weight: 400;
+}
+%heading-24-medium {
+	@extend %font-title;
+	font-size: 2.4rem;
+	font-weight: 600;
+}
+%heading-20-regular {
+	@extend %font-title;
+	font-size: 2rem;
+	font-weight: 400;
+}
+
+%heading-20-semibold {
+	@extend %font-title;
+	font-size: 2rem;
+	font-weight: 600;
+}
+
+%heading-18-regular {
+	@extend %font-title;
+	font-size: 1.8rem;
+	font-weight: 400;
+}
+
+%heading-16-regular{
+	@extend %font-title;
+	font-size: 1.6rem;
+	font-weight: 400;
+}
+%heading-16-bold {
+	@extend %font-title;
+	font-size: 1.6rem;
+	font-weight: 700;
+}
+%heading-16-medium {
+	@extend %font-title;
+	font-size: 1.6rem;
+	font-weight: 400;
+}
+
+%heading-14-regular{
+	@extend %font-title;
+	font-size: 1.4rem;
+	font-weight: 400;
+}
+
+%body-20-regular {
+	@extend %font-body;
+	font-size: 2rem;
+	font-weight: 400;
+	line-height: 150%;
+}
+
+%body-18-regular {
+	@extend %font-body;
+	font-size: 1.8rem;
+	font-weight: 400;
+	line-height: 150%;
+}
+
+%body-20-semibold {
+	@extend %font-body;
+	font-size: 2rem;
+	font-weight: 600;
+	line-height: 150%;
+}
+%body-16-semibold {
+	@extend %font-body;
+	font-size: 1.6rem;
+	font-weight: 600;
+	line-height: 150%;
+}
+%body-16-medium {
+	@extend %font-body;
+	font-size: 1.6rem;
+	font-weight: 500;
+	line-height: 120%;
+}
+%body-16-regular {
+	@extend %font-body;
+	font-size: 1.6rem;
+	font-weight: 400;
+	line-height: 120%;
+}
+%body-14-semibold {
+	@extend %font-body;
+	font-weight: 600;
+	font-size: 1.4rem;
+	line-height: 150%;
+}
+
+%body-14-medium {
+	@extend %font-body;
+	font-weight: 500;
+	font-size: 1.4rem;
+	line-height: 120%;
+	letter-spacing: -0.14px;
+}
+%body-14-regular {
+	@extend %font-body;
+	font-size: 1.4rem;
+	line-height: 150%;
+}
+
+%body-12-regular {
+	@extend %font-body;
+	font-size: 1.2rem;
+	line-height: 150%;
+}
+
+%body-12-semibold {
+	@extend %font-body;
+	font-size: 1.2rem;
+	font-weight: 600;
+	line-height: 150%;
+}
+
+%button {
+	padding: 1.2rem 2rem;
+	min-height: 4.4rem;
+	@extend %center;
+	gap: 0.6rem;
+	border-radius: 0.8rem;
+
+	@extend %body-16-semibold;
+	color: $neutral-100;
+
+	transition: all 0.3s ease;
+}
+
+%button-blue-light {
+	@extend %button;
+	line-height: 120%;
+	background-color: $institucional-300;
+}
+
+%button-blue-dark {
+	@extend %button;
+	line-height: 120%;
+	background-color: $pos-graduacao-mestrado-blue-300;
+}
+
+%button-pink-dark {
+	padding: 1.5rem 3.2rem;
+	@extend %button;
+	background-color: $graduacao-presencial-300;
+	gap: 0.8rem;
+}
+
+%button-primary {
+	color: $neutral-100;
+	text-align: center;
+	@extend %body-14-semibold;
+	padding: 0 3.2rem;
+	width: 100%;
+	height: 3.6rem;
+	max-width: fit-content;
+	border-radius: 0.8rem;
+	background: $graduacao-presencial-300;
+	transition: 0.3s ease;
+	@include flex(row, center, center, 0.8rem);
+
+	&.disabled,
+	&:disabled {
+		background: $neutral-500;
+		pointer-events: none;
+	}
+
+	&.pressed {
+		background: $graduacao-presencial-400;
+	}
+
+	&:hover {
+		box-shadow: 0px 16px 40px 0px rgba(231, 33, 108, 0.3);
+	}
+}
+
+%button-primary-small {
+	@extend %button-primary;
+	height: 4.2rem;
+}
+
+%button-primary-medium {
+	@extend %button-primary;
+	height: 4.8rem;
+}
+
+%button-primary-large {
+	@extend %button-primary;
+	height: 5.4rem;
+}
+
+%button-primary-blue {
+	@extend %button-primary;
+	background: $institucional-300;
+
+	&:hover {
+		box-shadow: 0px 16px 40px 0px rgba(0, 164, 219, 0.3);
+	}
+
+	&.pressed {
+		background: $institucional-500;
+	}
+}
+
+%button-primary-blue-small {
+	@extend %button-primary-blue;
+	height: 4.2rem;
+}
+
+%button-primary-blue-medium {
+	@extend %button-primary-blue;
+	height: 4.2rem;
+}
+
+%button-primary-blue-large {
+	@extend %button-primary-blue;
+	height: 4.2rem;
+}
+
+%button-secondary {
+	height: 3.6rem;
+	padding: 0 4.2rem;
+	width: 100%;
+	max-width: fit-content;
+	@include flex(row, center, center, 0.8rem);
+	gap: 1.6rem;
+	border-radius: 0.8rem;
+	border: 1px solid $graduacao-presencial-300;
+	color: $graduacao-presencial-300;
+	@extend %body-14-semibold;
+	transition: 0.3s ease;
+
+	&.pressed {
+		background: $graduacao-presencial-400;
+		color: $neutral-100;
+	}
+
+	&:hover {
+		color: $neutral-100;
+		background: $graduacao-presencial-300;
+	}
+
+	&.disabled,
+	&:disabled {
+		background: $neutral-500;
+		border-color: $neutral-500;
+		color: $neutral-100;
+		pointer-events: none;
+	}
+}
+
+%button-secondary-small {
+	@extend %button-secondary;
+	height: 4.2rem;
+}
+
+%button-secondary-medium {
+	@extend %button-secondary;
+	height: 4.8rem;
+}
+
+%button-secondary-large {
+	@extend %button-secondary;
+	height: 5.4rem;
+}
+
+%button-link {
+	@extend %body-12-semibold;
+	color: $graduacao-presencial-300;
+	position: relative;
+	padding-right: 0.8rem;
+	max-width: fit-content;
+	@include flex(row, center, center, 1.6rem);
+
+	&::before {
+		position: absolute;
+		content: "";
+		width: 0%;
+		height: 0.15rem;
+		background: currentColor;
+		left: 0;
+		bottom: -0.45rem;
+		border-radius: 01rem;
+		transition: 0.3s ease;
+	}
+
+	&:hover {
+		&::before {
+			width: 100%;
+		}
+	}
+
+	&.disabled,
+	&:disabled {
+		pointer-events: none;
+		color: $neutral-500;
+	}
+}
+
+%button-link-medium {
+	@extend %button-link;
+	font-size: 1.4rem;
+	&::after {
+		width: 0.8rem;
+		height: 0.8rem;
+	}
+}
+
+%button-link-large {
+	@extend %button-link;
+	font-size: 1.6rem;
+	&::after {
+		width: 0.8rem;
+		height: 0.8rem;
+	}
+}
+
+%button-link-blue {
+	@extend %button-link;
+	color: $institucional-300;
+}
+
+%button-link-blue-medium {
+	@extend %button-link-medium;
+	color: $institucional-300;
+}
+%button-link-blue-large {
+	@extend %button-link-large;
+	color: $institucional-300;
+}
+
+@keyframes float {
+	0% {
+		transform: translatey(0px);
+	}
+	50% {
+		transform: translatey(-10px);
+	}
+	100% {
+		transform: translatey(0px);
+	}
+}
+
+%title {
+	color: $neutral-900;
+	@extend %heading-32-regular;
+	position: relative;
+
+	&::after {
+		position: absolute;
+		width: 5.6rem;
+		height: 0.2rem;
+		background: $institucional-300;
+		content: "";
+		left: 0;
+		bottom: -1rem;
+	}
+
+@include responsive(600px) {
+	font-size: 2.4rem;
+}
+}

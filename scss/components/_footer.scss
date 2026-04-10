@@ -1,0 +1,164 @@
+@import "../main/variables";
+@import "../main/patterns";
+@import "../main/mixins";
+
+.container {
+	@extend %container;
+}
+
+footer {
+	.footer__main {
+		padding: 5.4rem 0 8rem;
+		background-color: $graduacao-primary-400;
+
+		&__top {
+			padding-bottom: 4rem;
+			margin-bottom: 4.8rem;
+			border-bottom: 1px solid $footer;
+			@include flex(row, center, space-between, 3rem);
+
+			&__back {
+				@extend %center;
+				gap: 0.2rem;
+				color: $neutral-100;
+				@extend %body-16-regular;
+				transition: all 0.3s ease;
+
+				&:hover {
+					color: $menu;
+					svg {
+						animation: float 2s ease-in-out infinite;
+					}
+				}
+			}
+		}
+
+		&__content {
+			display: grid;
+			grid-template-columns: repeat(4, auto);
+			justify-content: space-between;
+			flex-wrap: wrap;
+
+			&__column {
+				&--title {
+					margin-bottom: 4.8rem;
+					@extend %heading-16-bold;
+					color: $neutral-100;
+					display: block;
+				}
+
+				&__menu {
+					&:not(:last-child) {
+						margin-bottom: 4.8rem;
+					}
+
+					&--title {
+						margin-bottom: 2.4rem;
+						display: block;
+						@extend %heading-16-bold;
+						color: $neutral-100;
+					}
+
+					ul {
+						li {
+							&:not(:last-child) {
+								margin-bottom: 2.4rem;
+							}
+							a {
+								color: $gray-100;
+								@extend %body-14-regular;
+								line-height: 120%;
+								transition: all 0.3s ease;
+
+								&:hover {
+									color: $neutral-100;
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
+	.footer__submain {
+		padding: 2.4rem 0;
+		background-color: $footer;
+
+		.container {
+			@include flex(row, center, space-between, 3rem);
+		}
+
+		&__social {
+			display: flex;
+			align-items: center;
+			gap: 1.6rem;
+		}
+
+		&__copy {
+			color: $neutral-100;
+			@extend %body-14-regular;
+		}
+
+		&__created {
+			display: flex;
+			align-items: center;
+			gap: 0.8rem;
+			@extend %body-14-medium;
+			color: $neutral-100;
+		}
+	}
+
+	.footer__selo, .footer__selomobile {
+		border-radius: 1.6rem;
+		background: $institucional-500;
+		@include flex(row, center, flex-start, 1.6rem);
+		padding: 1.1rem 2.4rem;
+
+		span {
+			color: $neutral-100;
+			@extend %heading-14-regular;
+			max-width: 10rem;
+		}
+	}
+
+	.footer__selomobile {
+		display: none;
+	}
+
+	@include responsive(600px) {
+		.footer__main {
+			&__content {
+				display: block;
+				column-count: 2;
+
+				&__column {
+					break-inside: avoid-column;
+					strong {
+						margin-bottom: 3.2rem;
+					}
+					&__menu {
+						margin-bottom: 3.2rem;
+					}
+				}
+			}
+		}
+
+		.footer__selo {
+			display: none;
+		}
+
+		.footer__selomobile {
+			display: flex;
+			margin-top: 4rem;
+			justify-content: space-between;
+		}
+
+		.footer__submain {
+			.container {
+				flex-direction: column;
+				align-items: flex-start;
+			}
+		}
+	}
+}

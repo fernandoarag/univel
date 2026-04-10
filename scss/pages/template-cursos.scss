@@ -1,0 +1,2456 @@
+@import "../main/variables";
+@import "../main/mixins";
+@import "../main/patterns";
+@import "../main/animations";
+@import "../../css/libs/swiper/swiper.min.css";
+
+
+.s-hero {
+	padding: 18.4rem 0 10rem;
+	background: $graduacao-primary-400;
+	position: relative;
+	overflow: unset;
+
+	&::after {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		pointer-events: none;
+		content: "";
+		background: url("../../assets/images/cursos/blur-hero.webp") no-repeat
+			center/cover;
+	}
+
+	.container {
+		@extend %container;
+		position: relative;
+		z-index: z("content");
+		@include flex(row, center, space-between);
+	}
+
+	&__heading {
+		max-width: 54.2rem;
+	}
+
+	&__tag {
+		color: $neutral-100;
+		@extend %body-12-semibold;
+		text-transform: uppercase;
+		padding: 0.8rem 1.6rem;
+		border-radius: 1.6rem;
+		background: $graduacao-primary-400;
+	}
+
+	&__title {
+		margin: 1.6rem 0 0.8rem;
+		color: $neutral-100;
+		@extend %heading-64-medium;
+	}
+
+	&__text {
+		@extend %body-16-regular;
+		color: $neutral-100;
+		margin-bottom: 4rem;
+	}
+
+	&__button {
+		@extend %button-primary-large;
+	}
+
+	&__image {
+		width: 100%;
+		max-width: 56rem;
+		height: 48.8rem;
+		position: relative;
+		z-index: 2;
+
+		 &__bg {
+			border-radius: 18rem 1.6rem;
+		}
+
+		&__logo {
+			position: absolute;
+			z-index: 3;
+			right: 1.6rem;
+			top: 1.6rem;
+			width: 8.8rem;
+			height: 8.8rem;
+			border-radius: 0.8rem;
+			background: $neutral-100;
+			padding: 1.1837rem 1.2369rem 1.1829rem 1.3rem;
+			box-shadow: 0px 5px 33px -14px rgba(31, 146, 195, 0.29);
+			@extend %center;
+		}
+
+		.bg {
+			position: absolute;
+			content: "";
+			width: 62.4rem;
+			height: 100%;
+			border-radius: 18rem 1.6rem;
+			background: $pos-graduacao-mestrado-blue-400;
+			top: 0;
+			right: 0.4rem;
+		}
+
+		.bg2 {
+			position: absolute;
+			content: "";
+			width: 59.2rem;
+			height: 100%;
+			border-radius: 18rem 1.6rem;
+			background: $pos-graduacao-mestrado-blue-300;
+			top: 0;
+			right: 0.4rem;
+		}
+
+		> picture {
+			position: relative;
+			img {
+				width: 100%;
+				height: 48.8rem;
+				object-fit: cover;
+			}
+		}
+
+		> img {
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+		}
+	}
+
+	&__info {
+		width: 100%;
+		border-radius: 1.6rem;
+		background: $neutral-200;
+		padding: 1.8rem 7.6rem;
+		@include flex(row, center, space-between);
+		position: absolute;
+		bottom: -14.2rem;
+		left: 0;
+
+		&__box {
+			@extend %center;
+			gap: 2.4rem;
+			min-width: 17.6rem;
+
+			&:not(:last-child) {
+				margin-right: auto;
+				padding-right: 8.4rem;
+				border-right: 1px solid $neutral-300;
+			}
+		}
+
+		&__text {
+			color: $neutral-700;
+			@extend %body-16-regular;
+
+			span {
+				display: block;
+				font: inherit;
+				color: $institucional-300;
+				margin-top: 0.4rem;
+			}
+		}
+	}
+
+	@include responsive(991px) {
+		.container {
+			flex-direction: column;
+			gap: 8rem;
+			align-items: center;
+		}
+
+		&__heading {
+			max-width: 100%;
+		}
+
+		&__text {
+			br {
+				display: none;
+			}
+		}
+
+		&__info {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			gap: 2.4rem;
+			bottom: -20rem;
+			&__box {
+				@extend %center;
+				gap: 2.4rem;
+
+				&:not(:last-child) {
+					margin: 0;
+					padding: 0;
+					border: none;
+				}
+			}
+
+
+		&__text {
+			span {
+				margin-top: 0;
+				margin-left: .4rem;
+			}
+		}
+		}
+	}
+
+	@include responsive(600px) {
+		padding: 14.4rem 0 32rem;
+		&::after {
+			background: url("../../assets/images/cursos/bg-mobile.webp")
+				no-repeat center/cover;
+		}
+
+		.container {
+			gap: 5.6rem;
+		}
+
+		&__title {
+			font-size: 4.8rem;
+			margin-bottom: 0.8rem;
+		}
+
+		&__text {
+			max-width: 32.7rem;
+			margin-bottom: 4rem;
+		}
+
+		&__button {
+			max-width: 100%;
+		}
+
+		&__image {
+			height: auto;
+			max-width: 29.3rem;
+
+			.s-hero__image__bg {
+				border-radius: 9.4327rem 0.8385rem;
+			}
+			.bg {
+				max-width: 32.7rem;
+				border-radius: 9.4327rem 0.8385rem;
+			}
+
+			.bg2 {
+				max-width: 31rem;
+				border-radius: 9.4327rem 0.8385rem;
+			}
+
+			> picture {
+				img {
+					height: auto;
+				}
+			}
+		}
+
+		&__info {
+			@include flex(column, flex-start, flex-start);
+			padding: 3.2rem;
+			bottom: -36rem;
+			max-width: 32.7rem;
+			left: 50%;
+			transform: translateX(-50%);
+
+			&__box {
+				min-width: 0;
+				width: 100%;
+				justify-content: flex-start;
+
+				&:not(:last-child) {
+					margin-bottom: 2.4rem;
+					padding-bottom: 2.4rem;
+					border-bottom: 1px solid $neutral-300;
+				}
+			}
+
+			&__text {
+				@include flex(row, flex-end, flex-start);
+			}
+		}
+	}
+}
+
+.s-univel {
+	padding-top: 14.8rem;
+	.container {
+		@extend %container;
+		@include flex(row, stretch, space-between);
+	}
+
+	&__content {
+		@include flex(column, flex-start, flex-start);
+	}
+
+	&__title {
+		color: $neutral-900;
+		@extend %heading-40-regular;
+		position: relative;
+		max-width: 33rem;
+
+		&::after {
+			position: absolute;
+			width: 5.6rem;
+			height: 0.2rem;
+			background: $institucional-300;
+			content: "";
+			left: 0;
+			bottom: -1rem;
+		}
+	}
+
+	&__download {
+		padding:2.4rem;
+		border-radius: 1.6rem;
+		background: $institucional-100;
+		margin-top: auto;
+		max-width: 49.6rem;
+
+		&__title {
+			display: block;
+			margin: 4.2rem 0 0.8rem;
+			@extend %body-16-semibold;
+			color: $neutral-900;
+		}
+
+		&__link {
+			@extend %button-link-blue-medium;
+		}
+	}
+
+	&__list {
+		display: grid;
+		width: 100%;
+		max-width: 69.6rem;
+		grid-template-columns: 1fr 1fr;
+		gap: 2.4rem;
+	}
+
+	&__card {
+		height: 17rem;
+		padding: 2.4rem;
+		border-radius: 1.6rem;
+		border: 1px solid $neutral-300;
+		background: $neutral-100;
+		width: 100%;
+
+		&__title {
+			color: $neutral-900;
+			@extend %body-16-semibold;
+			margin: 2.4rem 0 0.8rem;
+		}
+
+		&__text {
+			color: $neutral-800;
+			@extend %body-14-regular;
+		}
+	}
+
+	&__image {
+		height: 24rem;
+		margin-top: 14rem;
+		width: 100%;
+
+		background: url("../../assets/images/univel.webp")
+			no-repeat center/cover;
+		background-attachment: fixed;
+		border-radius: 2.4rem 2.4rem 0rem 0rem;
+	}
+
+	@include responsive(991px) {
+		.container {
+			flex-direction: column;
+			gap: 6rem;
+		}
+
+		&__list {
+			max-width: 100%;
+		}
+	}
+
+	@include responsive(600px) {
+		padding-top: 12.1rem;
+
+		.container {
+			padding-bottom: 26rem;
+			position: relative;
+		}
+
+		&__list {
+			@include flex(column, flex-start, flex-start, 2.4rem);
+		}
+
+		&__image {
+			margin-top: 5.6rem;
+			border-radius: 2.4rem 2.4rem 0px 0px;
+			height: 14.4rem;
+			background-size: 200vw;
+			background-attachment: initial;
+			background-position: center 80%;
+		}
+
+		&__download {
+			position: absolute;
+			bottom: 0;
+			left: 50%;
+			transform: translateX(-50%);
+			max-width: calc(100% - 48px);
+        	width: 100%;
+		}
+
+		&__image {
+			background: url('../../assets/images/bg-univel-mobile.webp') no-repeat center/cover;
+		}
+	}
+}
+
+.s-future {
+	padding: 10.4rem 0;
+	background: $neutral-200;
+	.container {
+		@extend %container;
+	}
+
+	&__heading {
+		@include flex(row, flex-start, space-between);
+	}
+
+	&__title {
+		color: $neutral-900;
+		@extend %heading-40-regular;
+		position: relative;
+		margin-bottom: 3.6rem;
+
+		&::after {
+			position: absolute;
+			width: 5.6rem;
+			height: 0.2rem;
+			background: $institucional-300;
+			content: "";
+			left: 0;
+			bottom: -1rem;
+		}
+	}
+
+	&__subtitle {
+		color: $institucional-400;
+		@extend %body-16-regular;
+		max-width: 30rem;
+	}
+
+	&__text {
+		max-width: 80rem;
+		color: $neutral-800;
+		@extend %body-16-regular;
+	}
+
+	&__main {
+		margin-top: 4.8rem;
+		padding-top: 4.8rem;
+		border-top: 1px solid $neutral-300;
+	}
+
+	&__row {
+		@include flex(row, center, flex-start);
+		margin-bottom: 2.4rem;
+	}
+
+	&__secondtitle {
+		margin-right: auto;
+		color: $neutral-900;
+		@extend %heading-20-regular;
+	}
+
+	&__bullets {
+		@include flex(row, center, flex-start, 0.8rem);
+		margin-right: 2.4rem;
+		span {
+			max-width: 0.6rem;
+			height: 0.6rem;
+
+			&.swiper-pagination-bullet-active {
+				background-color: $institucional-300;
+			}
+		}
+	}
+
+	&__slidecontrol {
+		@include flex(row, center, flex-start, 0.8rem);
+
+		&__button {
+			transition: 0.3s ease;
+			&.swiper-button-disabled {
+				filter: grayscale(100%);
+				pointer-events: none;
+				opacity: 0.5;
+			}
+		}
+	}
+
+	&__slide {
+		width: 100%;
+
+		.swiper-slide {
+			width: 100%;
+			max-width: fit-content;
+		}
+	}
+
+	&__card {
+		background: $neutral-100;
+		border-radius: 1.6rem;
+		overflow: hidden;
+		@include flex(row, flex-start, flex-start);
+		width: 100%;
+		max-width: 59.2rem;
+		height: 18.8rem;
+		position: relative;
+
+		&__image {
+			position: absolute;
+			inset: 0;
+			height: 100%;
+			width: 100%;
+			max-width: 17.6rem;
+
+			img {
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+			}
+		}
+
+		&__info {
+			padding: 2.4rem 2.4rem 2.4rem 20.8rem;
+
+			strong {
+				color: $neutral-900;
+				@extend %heading-16-medium;
+				font-weight: 500;
+			}
+
+			p {
+				color: $neutral-700;
+				@extend %body-14-regular;
+				margin-top: 1.6rem;
+			}
+		}
+	}
+
+	@include responsive(991px) {
+		&__heading {
+			flex-direction: column;
+			gap: 4rem;
+		}
+	}
+
+	@include responsive(600px) {
+		padding: 8rem 0 11.8rem;
+		&__heading {
+			gap: 3.2rem;
+		}
+
+		&__main {
+			padding-top: 3.2rem;
+			margin-top: 3.2rem;
+		}
+
+		.container {
+			position: relative;
+		}
+
+		&__bullets {
+			position: absolute;
+			bottom: -3.8rem;
+			left: 50%;
+			transform: translateX(-50%);
+		}
+
+		&__card {
+			height: 31.4rem;
+			flex-direction: column;
+			max-width: 24.1rem;
+
+			&__image {
+				position: initial;
+				max-width: 100%;
+				height: 12rem;
+			}
+
+			&__info {
+				padding: 2.4rem;
+			}
+		}
+	}
+}
+
+.s-gallery {
+	padding: 10.4rem 0;
+
+	.container {
+		@extend %container;
+	}
+
+	&__grid {
+		position: relative;
+		width: 100%;
+		}
+
+		&__content {
+			width: 100%;
+			display: grid;
+			grid-template-columns: repeat(4, 1fr);
+			grid-template-rows: repeat(2, 1fr);
+			gap: 1.6rem;
+			height: 50.9rem;
+	}
+
+	&__button {
+		position: absolute;
+		height: 4.8rem;
+		padding: 0rem 2.4rem;
+		@include flex(row, center, flex-start, 1.2rem);
+		border-radius: 0.8rem;
+		background: $neutral-100;
+		color: $institucional-300;
+		@extend %body-16-semibold;
+		bottom: 1.6rem;
+		left: 1.6rem;
+		z-index: z("element");
+	}
+
+	&__photo {
+		border-radius: 0.8rem;
+		overflow: hidden;
+
+		img {
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+			transition: 0.3s ease;
+
+			&:hover {
+				transform: scale(1.1);
+			}
+		}
+
+		&--highlight {
+			grid-row: 1/3;
+			grid-column: 1/3;
+		}
+	}
+
+	@include responsive(600px) {
+		padding: 8rem 0;
+
+		&__content {
+			grid-template-columns: 1fr 1fr;
+			grid-template-rows: 277px 1fr 1fr;
+			gap: 0.9rem;
+		}
+
+		&__button {
+			left: 0.9rem;
+			top: 24.2rem;
+			bottom: initial;
+			height: 2.7rem;
+			font-size: 1.2rem;
+			padding: 0rem 1.308rem;
+		}
+
+		&__photo {
+			&--highlight {
+				grid-row: 1 / 2;
+			}
+		}
+	}
+}
+
+.s-about {
+	padding: 10.4rem 0;
+	background: $neutral-200;
+	.container {
+		@extend %container;
+		@include flex(row, center, space-between);
+	}
+
+	&__info {
+		max-width: 46.4rem;
+	}
+
+	&__title {
+		color: $neutral-900;
+		@extend %heading-40-regular;
+		position: relative;
+		margin-bottom: 5.8rem;
+
+		&::after {
+			position: absolute;
+			width: 5.6rem;
+			height: 0.2rem;
+			background: $institucional-300;
+			content: "";
+			left: 0;
+			bottom: -1rem;
+		}
+	}
+
+	&__list {
+		@include flex(column, flex-start, flex-start, 4rem);
+	}
+
+	&__item {
+		position: relative;
+		padding-left: 2.4rem;
+		@include flex(column, flex-start, flex-start);
+		cursor: pointer;
+
+		&::before {
+			position: absolute;
+			width: 0.2rem;
+			height: 0%;
+			content: "";
+			background: $institucional-200;
+			inset: 0;
+			transition: 0.3s ease;
+		}
+
+		&__title {
+			color: $neutral-500;
+			@extend %heading-20-regular;
+			transition: 0.3s ease;
+
+			&:hover {
+				color: $institucional-400;
+			}
+		}
+
+		&__text {
+			color: $neutral-800;
+			@extend %body-16-regular;
+			max-width: 43.1rem;
+			display: none;
+			transition: 0.3s ease;
+		}
+
+		&--active {
+			&::before {
+				height: 100%;
+			}
+			gap: 1.2rem;
+			h3 {
+				color: $institucional-400;
+			}
+
+			p {
+				display: block;
+				animation: fadeUp 0.3s ease-in forwards;
+			}
+		}
+	}
+
+	&__image {
+		border-radius: 12rem 1.6rem;
+		overflow: hidden;
+
+		img {
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+		}
+	}
+
+	@include responsive(991px) {
+		.container {
+			gap: 8rem;
+		}
+		&__image {
+			max-width: 35rem;
+		}
+	}
+
+	@include responsive(600px) {
+		padding: 8rem 0;
+
+		.container {
+			flex-direction: column;
+			gap: 4rem;
+		}
+
+		&__item {
+			&__title {
+				font-size: 2rem;
+			}
+		}
+
+		&__image {
+			border-radius: 6.6284rem 0.8838rem;
+		}
+	}
+}
+
+.s-matriz {
+	padding: 10.4rem 0;
+	.container {
+	}
+
+	&__main {
+		display: grid;
+		grid-template-columns: 59.6rem 59.2rem;
+		gap: 2.4rem;
+		justify-content: center;
+
+		@media (max-width: 1050px) {
+			grid-template-columns: 1fr 1fr;
+		}
+
+		> div {
+			overflow: hidden;
+			&:first-child {
+				border-radius: 12rem 1.6rem 1.6rem 1.6rem;
+			}
+
+			&:last-child {
+				border-radius: 1.6rem 1.6rem 12rem 1.6rem;
+			}
+		}
+
+	}
+
+	&__image {
+		img {
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+		}
+	}
+
+	&__card {
+		border-radius: 1.6rem;
+		background: $pos-graduacao-mestrado-blue-500;
+		padding: 4.8rem;
+		transition: 0.3s ease;
+
+		&__hat {
+			display: block;
+			color: $institucional-200;
+			@extend %hat-14;
+			margin-bottom: 2.4rem;
+		}
+
+		&__title {
+			color: $neutral-100;
+			@extend %heading-40-regular;
+			margin-bottom: 0.8rem;
+		}
+
+		&__text {
+			color: $institucional-100;
+			@extend %body-16-regular;
+		}
+
+		&__files {
+			@include flex(row, center, space-between);
+		}
+
+		&__link {
+			@extend %button-link-large;
+			color: $neutral-100;
+			max-width: fit-content;
+			margin-top: 2.4rem;
+		}
+		&--last {
+			background: $pos-graduacao-mestrado-blue-300;
+		}
+	}
+
+	&__docente {
+		position: relative;
+		background: $pos-graduacao-mestrado-blue-300;
+		width: 100%;
+		height: 36.3rem;
+		padding-left: 25.5rem;
+		padding-top: 3.6rem;
+		padding-bottom: 4.5rem;
+		border-radius: 1.6rem;
+		&__image {
+			position: absolute;
+			inset: 0;
+			pointer-events: none;
+			height: 100%;
+			max-width: 18.4rem;
+
+			img {
+				width: 100%;
+				height: 100%;
+				object-fit:cover;
+			}
+		}
+
+		&__info {
+			@include flex(column, flex-start, flex-start);
+			height: 100%;
+		}
+
+		span {
+			color: $institucional-200;
+			@extend %hat-14;
+		}
+
+		h3 {
+			color: $neutral-100;
+			@extend %heading-40-regular;
+			max-width: 29.6rem;
+			margin: 1.5rem 0 auto;
+		}
+
+		a {
+			&:nth-of-type(1) {
+				@include flex(row, center, flex-start, 0.8rem);
+				color: $neutral-100;
+				@extend %body-16-regular;
+			}
+
+			&:nth-of-type(2) {
+				@include flex(row, center, flex-start, 1.6rem);
+				color: $neutral-100;
+				@extend %body-16-regular;
+			}
+			transition: .3s ease;
+			&:hover {
+				color: $institucional-200;
+			}
+		}
+
+		hr {
+			width: 5.6rem;
+			height: 0.2rem;
+			background: $institucional-300;
+			margin: 1.6rem 0;
+		}
+	}
+	&__corpodocente {
+		margin-top: 2.4rem;
+		@include flex(row, center, flex-start);
+		padding: 2.6rem 4rem;
+		border-radius: 0.8rem;
+		background: $neutral-200;
+		h3 {
+		color: $institucional-300;
+		@extend %heading-24-medium;
+		margin-left: 2rem;
+	}
+
+		a {
+		@include flex(row, center, flex-start, 0.8rem);
+		@extend %body-16-regular;
+		color: $institucional-300;
+		margin-left: auto;
+		&:hover {
+			text-decoration: underline;
+		}
+
+		}
+
+		span {
+			color: $neutral-800;
+			@extend %body-16-regular;
+			margin-left: 3.8rem;
+			position: relative;
+
+			&::before {
+				position: absolute;
+				content: '';
+				width: 0.6rem;
+				height: 0.6rem;
+				background: $institucional-200;
+				left: -1.9rem;
+				top: 50%;
+				transform: translateY(-50%);
+				border-radius: 50%;
+			}
+		}
+	}
+
+	@include responsive(991px) {
+		&__main {
+			grid-template-columns: 1fr;
+
+			> div {
+				border-radius: 1.6rem !important;
+			}
+		}
+
+		&__docente {
+			h3 {
+				max-width: 100%;
+			}
+		}
+
+		&__corpodocente {
+			flex-wrap: wrap;
+			justify-content: center;
+			gap: 3.2rem;
+		}
+	}
+
+	@include responsive(600px) {
+
+		&__docente {
+			padding: 3.2rem;
+			height: auto;
+			&__image {
+				display: none;
+			}
+
+			&__info {
+				h3 {
+					margin-bottom: 2.4rem;
+				}
+			}
+
+		}
+
+		&__card {
+			padding: 3.2rem;
+			&__files {
+				flex-direction: column;
+				gap: 1.6rem;
+				align-items: flex-start;
+			}
+		}
+		&__corpodocente {
+			justify-content: flex-start;
+			a {
+				margin-left: 0;
+			}
+
+			span {
+				margin: 0;
+				position: initial;
+			}
+		}
+	}
+}
+
+.s-structure {
+	padding-top: 10.4rem;
+	background: $neutral-200;
+
+	&__heading {
+		@include flex(row, flex-start, space-between);
+		margin-bottom: 6.4rem;
+	}
+	&__title {
+		color: $neutral-900;
+		@extend %heading-40-regular;
+		position: relative;
+
+		&::after {
+			position: absolute;
+			width: 5.6rem;
+			height: 0.2rem;
+			background: $institucional-300;
+			content: "";
+			left: 0;
+			bottom: -1rem;
+		}
+	}
+
+	&__column {
+		max-width: 59.2rem;
+	}
+
+	&__text {
+		color: $neutral-800;
+		@extend %body-16-regular;
+		margin-bottom: 2.4rem;
+	}
+
+	&__link {
+		@extend %button-link-large;
+		color: $graduacao-primary-300;
+		max-width: fit-content;
+	}
+
+	&__image {
+		width: 100%;
+		height: 24rem;
+		background: url("../../assets/images/univel-estrutura.webp")
+			no-repeat center/cover;
+		background-attachment: fixed;
+		border-radius: 2.4rem 2.4rem 0rem 0rem;
+	}
+
+	@include responsive(991px) {
+		&__heading {
+			flex-direction: column;
+			gap: 6rem;
+		}
+	}
+
+	@include responsive(600px) {
+		padding: 8rem 0 0;
+
+		&__image {
+			margin-top: 5.6rem;
+			border-radius: 2.4rem 2.4rem 0px 0px;
+			height: 17rem;
+			background-size: 140vw;
+			background-attachment: initial;
+			background-position: center 80%;
+		}
+	}
+}
+
+.s-projects {
+	padding-top: 14rem;
+	margin-bottom: 14rem;
+
+	&__main {
+		@include flex(row, flex-start, space-between);
+	}
+
+	&__info {
+		max-width: 38.4rem;
+	}
+
+	&__title {
+		color: $neutral-900;
+		@extend %heading-40-regular;
+		position: relative;
+		margin-bottom: 9.8rem;
+
+		&::after {
+			position: absolute;
+			width: 5.6rem;
+			height: 0.2rem;
+			background: $institucional-300;
+			content: "";
+			left: 0;
+			bottom: -1rem;
+		}
+	}
+
+
+	&__text {
+		color: $neutral-700;
+		margin-bottom: 4rem;
+		@extend %body-16-regular;
+
+		strong {
+			color: $institucional-400;
+			@extend %body-16-semibold;
+			display: block;
+			margin-bottom: 1.6rem;
+		}
+	}
+
+	&__link {
+		@extend %button-link-large;
+		color: $graduacao-primary-300;
+	}
+
+	&__list {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		width: 100%;
+		max-width: 69.6rem;
+		gap: 3.2rem;
+	}
+
+	&__card {
+		width: 100%;
+		border-radius: 1.6rem;
+		overflow: hidden;
+		position: relative;
+
+		&__image {
+			position: absolute;
+
+			width: 100%;
+			height: 100%;
+			max-height: 17rem;
+
+			img {
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+			}
+		}
+
+		&__main {
+			padding: 20.3rem 2.4rem 2.4rem;
+			border: 1px solid $neutral-300;
+			border-top: none;
+			border-radius: 0 0 1.6rem 1.6rem;
+		}
+
+		&__title {
+			color: $neutral-900;
+			@extend %body-16-semibold;
+			margin-bottom: 1.6rem;
+		}
+
+		&__text {
+			color: $neutral-800;
+			@extend %body-14-regular;
+			margin-bottom: 2.4rem;
+		}
+
+		&__link {
+			@extend %button-link-large;
+			color: $graduacao-primary-300;
+		}
+	}
+
+	&__ads {
+		border-radius: 8px;
+		background: $neutral-300;
+		width: 100%;
+		margin-top: 14rem;
+		height: 21rem;
+		@extend %center;
+		color: $neutral-600;
+		font-size: 4.8rem;
+		font-family: $font-text;
+	}
+
+	@include responsive(991px) {
+		&__main {
+			flex-direction: column;
+			gap: 6rem;
+		}
+
+		&__list {
+			max-width: 100%;
+		}
+	}
+
+	@include responsive(600px) {
+		padding: 8rem 0;
+
+		&__title {
+			margin-bottom: 4.2rem;
+		}
+
+		&__list {
+			@include flex(column, flex-start, flex-start, 3.2rem);
+		}
+
+		&__ads {
+			margin-top: 8rem;
+		}
+	}
+}
+
+.s-ads {
+	margin: 14rem 0;
+	&__content {
+		width: 100%;
+		height: 21rem;
+		position: relative;
+		overflow: hidden;
+		display: block;
+
+
+		picture {
+			position: absolute;
+			inset: 0;
+			width: 100%;
+			height: 100%;
+
+			img {
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+				border-radius: 0.8rem;
+			}
+		}
+	}
+
+	&__mobile {
+		display: none;
+	}
+
+	@include responsive(600px) {
+		margin: 8rem 0;
+		&__content {
+			height: auto;
+
+			picture {
+				position: initial;
+			}
+
+		}
+
+		&__mobile {
+			display: block;
+		}
+
+		&__full {
+			display: none;
+		}
+	}
+}
+
+.s-register {
+	padding: 6.4rem 0 21.6rem;
+	margin-top: 14rem;
+	.container {
+		position: relative;
+	}
+
+	&__box {
+		position: absolute;
+		width: 100%;
+		max-width: 121.6rem;
+		left: 50%;
+		transform: translateX(-50%);
+		height: 100%;
+		top: -6.4rem;
+		border-radius: 4rem;
+		pointer-events: none;
+		background: $institucional-100;
+
+		&--second {
+			top: -3.2rem;
+			background: $institucional-200;
+		}
+
+		@media (max-width: 1200px) {
+			max-width: calc(100% - 3rem);
+		}
+
+		@media (max-width: 1050px) {
+			max-width: calc(100% - 4.8rem);
+		}
+	}
+
+	&__content {
+		position: relative;
+		width: 100%;
+		height: 100%;
+		inset: 0;
+		overflow: hidden;
+		border-radius: 4rem;
+		background: $pos-graduacao-mestrado-blue-500;
+		padding: 6.4rem;
+	}
+
+	&__ball {
+		width: 61.7rem;
+		height: 62.998rem;
+		border-radius: 50%;
+		opacity: 0.4;
+		background: $institucional-300;
+		filter: blur(100px);
+		position: absolute;
+		top: -47.7rem;
+		left: -41.7rem;
+		pointer-events: none;
+	}
+
+	&__title {
+		color: $neutral-100;
+		@extend %heading-32-regular;
+		position: relative;
+		margin-bottom: 5.4rem;
+
+		&::after {
+			position: absolute;
+			width: 5.6rem;
+			height: 0.2rem;
+			background: $institucional-300;
+			content: "";
+			left: 0;
+			bottom: -1rem;
+		}
+	}
+
+	&__list {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 2.4rem;
+	}
+
+	&__card {
+		width: 100%;
+		min-height: 11.8rem;
+		padding: 2.4rem;
+		border-radius: 1.6rem;
+		border: 1px solid transparent;
+		background: $pos-graduacao-mestrado-blue-400;
+		@include flex(row, flex-start, flex-start, 2.4rem);
+		transition: 0.3s ease;
+
+		&:hover {
+			border-color: $institucional-300;
+			picture {
+				filter: brightness(2);
+			}
+		}
+
+		&__icon {
+			transition: 0.3s ease;
+			width: 100%;
+			max-width: 2.4rem;
+			height: 2.4rem;
+			@extend %center;
+		}
+
+		&__title {
+			color: $neutral-100;
+			@extend %heading-20-regular;
+			margin-bottom: 0.4rem;
+		}
+
+		&__text {
+			color: $neutral-100;
+			@extend %body-14-regular;
+		}
+
+		&--highlight {
+			background: $institucional-100;
+			align-items: center;
+			justify-content: center;
+			grid-column: 3/4;
+			grid-row: 1/3;
+
+			@include flex(column, flex-start, space-around, 7.5rem);
+
+			picture {
+				max-width: 9.6rem;
+				height: 4.5rem;
+			}
+
+			div {
+				max-width: 65%;
+			}
+
+			&:hover {
+				background: $neutral-100;
+				picture {
+					filter: none;
+				}
+			}
+		}
+
+		&__link {
+			@extend %button-link-medium;
+			color: $institucional-400;
+			font-weight: 400;
+
+			&:hover {
+				&::before {
+					display: none;
+				}
+			}
+		}
+	}
+
+	@include responsive(991px) {
+		&__list {
+			grid-template-columns: 1fr 1fr;
+		}
+	}
+
+	@include responsive(600px) {
+		padding: 6.4rem 0 8rem;
+		&__content {
+			padding: 4rem 2.4rem;
+		}
+		&__list {
+			display: flex;
+			flex-direction: column;
+		}
+
+		&__title {
+			font-size: 2.4rem;
+		}
+
+		&__card {
+			padding: 2.4rem;
+			gap: 2.4rem;
+
+			&__title {
+				font-size: 1.8rem;
+				margin-bottom: 0.4rem;
+			}
+		}
+	}
+}
+
+.s-investment {
+	padding: 10.4rem 0;
+
+	background: $neutral-200;
+	.container {
+		@include flex(row, center, flex-start, 6.4rem);
+	}
+
+	&__image {
+		width: 100%;
+		max-width: 57.6rem;
+		height: 54.6rem;
+		overflow: hidden;
+		border-radius: 12rem 1.6rem;
+
+		img {
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+		}
+	}
+
+	&__content {
+		width: 100%;
+		max-width: 57.6rem;
+		@include flex(column, flex-start, flex-start, 3.2rem);
+	}
+
+	&__heading {
+		width: 100%;
+	}
+
+	&__title {
+		color: $neutral-900;
+		@extend %heading-40-regular;
+		position: relative;
+		margin-bottom: 3.4rem;
+
+		&::after {
+			position: absolute;
+			width: 5.6rem;
+			height: 0.2rem;
+			background: $institucional-300;
+			content: "";
+			left: 0;
+			bottom: -1rem;
+		}
+	}
+
+	&__row {
+		@include flex(row, center, space-between);
+		padding-bottom: 3.2rem;
+		border-bottom: 1px solid $neutral-300;
+	}
+
+	&__text {
+		max-width: 24rem;
+		color: $neutral-700;
+		@extend %body-16-regular;
+	}
+
+	&__button {
+		@extend %button-primary-large;
+	}
+
+	&__info {
+		width: 100%;
+		&__title {
+			color: $neutral-600;
+			@extend %body-16-regular;
+			display: block;
+			margin-bottom: 1.6rem;
+		}
+
+		&__row {
+			@include flex(row, center, flex-start, 1.2rem);
+			padding: 0.8rem 1.2rem;
+			border-radius: 0.8rem;
+			background: $neutral-100;
+
+			&:not(:last-child) {
+				margin-bottom: 1.2rem;
+			}
+
+			p,
+			a {
+				color: $neutral-800;
+				@extend %body-16-semibold;
+			}
+
+			a {
+				transition: 0.3s ease;
+				&:hover {
+					color: $institucional-300;
+				}
+			}
+		}
+	}
+
+	@include responsive(991px) {
+		&__image {
+			display: none;
+		}
+
+		&__content {
+			max-width: 100%;
+		}
+	}
+
+	@include responsive(600px) {
+		padding: 6.8rem 0 7.2rem;
+		.container {
+			flex-direction: column;
+			gap: 3.2rem;
+		}
+
+		&__row {
+			flex-direction: column;
+			align-items: flex-start;
+			gap: 2.4rem;
+		}
+
+		&__button {
+			max-width: 100%;
+		}
+
+		&__title {
+			margin-bottom: 4.2rem;
+		}
+
+		&__image {
+			display: block;
+			height: auto;
+			border-radius: 6.6284rem 0.8838rem;
+		}
+
+		&__content {
+			max-width: 100%;
+		}
+	}
+}
+
+.s-blog {
+	padding: 10.4rem 0 8.8rem;
+
+	&__heading {
+		@include flex(row, center, space-between);
+		margin-bottom: 6.6rem;
+	}
+
+	&__title {
+		color: $neutral-900;
+		@extend %heading-40-regular;
+		position: relative;
+		margin-bottom: 5.8rem;
+
+		&::after {
+			position: absolute;
+			width: 5.6rem;
+			height: 0.2rem;
+			background: $institucional-300;
+			content: "";
+			left: 0;
+			bottom: -1rem;
+		}
+	}
+
+	&__link {
+		@extend %button-link-large;
+		color: $graduacao-primary-300;
+	}
+
+	&__post {
+		display: block;
+		max-width: 36.8rem;
+
+		&:hover {
+			img {
+				&.thumb {
+					transform: scale(1.1);
+				}
+			}
+
+			h3 {
+				text-decoration: underline;
+			}
+		}
+		&__image {
+			width: 100%;
+			height: 20rem;
+			border-radius: 1.6rem;
+			overflow: hidden;
+			margin-bottom: 2.4rem;
+
+			img {
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+				transition: 0.3s ease;
+			}
+		}
+
+		&__category {
+			color: $institucional-300;
+			@extend %body-14-semibold;
+			display: block;
+			margin-bottom: 0.8rem;
+			text-transform: uppercase;
+		}
+
+		&__title {
+			color: $neutral-900;
+			@extend %heading-20-regular;
+			margin-bottom: 1.6rem;
+			transition: 0.3s ease;
+		}
+
+		&__info {
+			@include flex(row, center, flex-start);
+		}
+		&__date,
+		&__readtime {
+			@include flex(row, center, flex-start, 0.8rem);
+
+			span {
+				color: $neutral-600;
+				@extend %body-14-regular;
+			}
+		}
+
+		&__date {
+			padding-right: 3.8rem;
+			position: relative;
+
+			&::after {
+				position: absolute;
+				content: "";
+				top: 50%;
+				transform: translateY(-50%);
+				right: 1.6rem;
+				width: 0.6rem;
+				height: 0.6rem;
+				border-radius: 50%;
+				background: $institucional-200;
+			}
+		}
+	}
+
+	&__bullets {
+		@include flex(row, center, flex-start, 0.8rem);
+		margin-right: 2.4rem;
+		span {
+			max-width: 0.6rem;
+			height: 0.6rem;
+
+			&.swiper-pagination-bullet-active {
+				background-color: $institucional-300;
+			}
+		}
+	}
+
+	&__controller {
+		margin-top: 6.4rem;
+		@include flex(row, center, space-between);
+	}
+
+	&__slidecontrol {
+		@include flex(row, center, flex-start, 0.8rem);
+
+		&__button {
+			transition: 0.3s ease;
+			&.swiper-button-disabled {
+				filter: grayscale(100%);
+				pointer-events: none;
+				opacity: 0.5;
+			}
+		}
+	}
+
+	&__slide {
+		width: 100%;
+
+		.swiper-slide {
+			width: 100%;
+			max-width: fit-content;
+		}
+	}
+
+	@include responsive(600px) {
+		padding: 8rem 0;
+
+		&__heading {
+			flex-direction: column;
+			align-items: flex-start;
+			margin-bottom: 4.8rem;
+		}
+
+		&__title {
+			margin-bottom: 5rem;
+		}
+
+		&__controller {
+			margin-top: 4.8rem;
+		}
+	}
+}
+
+.s-getintouch {
+	padding: 6.4rem 0 9.1rem;
+	.container {
+		position: relative;
+	}
+
+	&__box {
+		position: absolute;
+		width: 100%;
+		max-width: 121.6rem;
+		left: 50%;
+		transform: translateX(-50%);
+		height: 100%;
+		top: -6.4rem;
+		border-radius: 4rem;
+		pointer-events: none;
+		background: $institucional-100;
+
+		&--second {
+			top: -3.2rem;
+			background: $institucional-200;
+		}
+		@media (max-width: 1200px) {
+			max-width: calc(100% - 3rem);
+		}
+
+		@media (max-width: 1050px) {
+			max-width: calc(100% - 4.8rem);
+		}
+	}
+
+	&__main {
+		position: relative;
+		width: 100%;
+		height: 100%;
+		inset: 0;
+		overflow: hidden;
+		border-radius: 4rem;
+		background: $pos-graduacao-mestrado-blue-500;
+		padding: 6.4rem;
+	}
+
+	&__content {
+		position: relative;
+		z-index: z("content");
+		@include flex(row, stretch, space-between);
+	}
+
+	&__info {
+		@include flex(column, flex-start, flex-start);
+	}
+
+	&__helpcenter {
+		margin-top: auto;
+		@include flex(row, flex-start, flex-start, 2.4rem);
+	}
+
+	&__card {
+		width: 15.2rem;
+		height: 14.4rem;
+		padding: 2.4rem 2rem;
+		border-radius: 1.6rem;
+		background: $pos-graduacao-mestrado-blue-400;
+		@include flex(column, flex-start, flex-start);
+		border: 1px solid transparent;
+		transition: 0.3s ease;
+
+		&__text {
+			color: $neutral-100;
+			@extend %body-16-regular;
+			margin-top: auto;
+			max-width: 11.2rem;
+		}
+
+		&:hover {
+			border-color: $institucional-300;
+			picture {
+				filter: brightness(2);
+			}
+		}
+	}
+
+	.wpcf7-form {
+		width: 100%;
+		min-width: 48.8rem ;
+	}
+
+	&__inputbox {
+		margin-bottom: 1.4rem;
+	br {
+		display: none;
+	}
+		label {
+			color: $neutral-100;
+			@extend %body-14-regular;
+			display: block;
+			margin-bottom: 0.8rem;
+		}
+
+		input {
+			&:not([type="checkbox"]) {
+				height: 4.8rem;
+				padding: 1rem 2rem;
+				width: 100%;
+				border-radius: 0.8rem;
+				border: 1px solid $pos-graduacao-mestrado-blue-300;
+				background: $pos-graduacao-mestrado-blue-400;
+				&::placeholder {
+					color: rgba($color: $neutral-100, $alpha: 0.4);
+					@extend %body-16-regular;
+				}
+				color: $neutral-100;
+				caret-color: $neutral-100;
+			}
+		}
+
+		&--terms {
+			margin-top: 2.4rem;
+			@include flex(row, center, flex-start, 0.8rem);
+
+			label {
+				margin-bottom: 0;
+			}
+			input {
+				appearance: auto;
+				accent-color: $institucional-300;
+			}
+		}
+	}
+
+	input[type="submit"] {
+		@extend %button-primary-large;
+		max-width: 100%;
+		margin-top: 3.2rem;
+	}
+
+	.wpcf7-not-valid-tip {
+		margin-top: 0.8rem;
+		@extend %body-14-semibold;
+		color: $graduacao-presencial-300;
+	}
+
+	.wpcf7-response-output {
+		padding: 2.5rem !important;
+		text-align: center;
+		border: 1px solid $pos-graduacao-mestrado-blue-400 !important;
+		background-color: $pos-graduacao-mestrado-blue-400;
+		border-radius: 0.8rem;
+		@include flex(row, center, center);
+		color: $neutral-100;
+		@extend %body-14-semibold;
+		margin: 0 !important;
+	}
+
+	&__ball {
+		width: 61.7rem;
+		height: 62.998rem;
+		border-radius: 50%;
+		opacity: 0.4;
+		background: $institucional-300;
+		filter: blur(100px);
+		position: absolute;
+		top: -47.7rem;
+		left: -41.7rem;
+		pointer-events: none;
+
+		&--second {
+			top: initial;
+			left: initial;
+			right: -24.1rem;
+			bottom: -53.4rem;
+		}
+
+		&--third {
+			width: 112.2rem;
+			height: 33.7rem;
+			bottom: -32.3rem;
+			left: 18.4rem;
+			right: initial;
+			top: initial;
+			border-radius: 112.2rem;
+			opacity: 1;
+		}
+	}
+
+	&__title {
+		color: $neutral-100;
+		@extend %heading-32-regular;
+		position: relative;
+		margin-bottom: 5.4rem;
+
+		&::after {
+			position: absolute;
+			width: 5.6rem;
+			height: 0.2rem;
+			background: $institucional-300;
+			content: "";
+			left: 0;
+			bottom: -1rem;
+		}
+	}
+
+	@include responsive(1050px) {
+		&__content {
+			gap: 4rem;
+		}
+	}
+
+	@include responsive(991px) {
+		&__content {
+			flex-direction: column;
+		}
+
+		&__forms {
+			max-width: 100%;
+		}
+	}
+
+	@include responsive(600px) {
+		&__main {
+			padding: 4rem 2.4rem;
+		}
+
+		&__title {
+			font-size: 3.2rem;
+		}
+
+		&__helpcenter {
+			flex-direction: column;
+			gap: 2.4rem;
+			width: 100%;
+		}
+
+		&__content {
+			gap: 4rem;
+		}
+
+		&__card {
+			width: 100%;
+			padding: 2.4rem;
+			align-items: flex-start;
+			gap: 2.4rem;
+			height: auto;
+			flex-direction: row;
+
+			&__textv {
+				br {
+					display: none;
+				}
+			}
+		}
+
+		.wpcf7-form {
+			min-width: fit-content;
+		}
+	}
+}
+
+.s-faq {
+	padding-bottom: 12rem;
+	.container {
+		@include flex(row, flex-start, space-between);
+	}
+
+	&__heading {
+		max-width: 36rem;
+	}
+
+	&__title {
+		color: $neutral-900;
+		@extend %heading-40-regular;
+		position: relative;
+		margin-bottom: 6.2rem;
+
+		&::after {
+			position: absolute;
+			width: 5.6rem;
+			height: 0.2rem;
+			background: $institucional-300;
+			content: "";
+			left: 0;
+			bottom: -1rem;
+		}
+	}
+
+	&__text {
+		color: $neutral-800;
+		@extend %body-16-regular;
+
+		strong {
+			display: block;
+			margin-top: 2rem;
+			color: $neutral-800;
+			@extend %body-16-semibold;
+		}
+	}
+
+	&__accordion {
+		width: 100%;
+		max-width: 80rem;
+		@include flex(column, flex-start, flex-start, 1.2rem);
+	}
+
+	&__question {
+		padding: 2.4rem 3.2rem;
+		border-radius: 0.8rem;
+		background: $neutral-200;
+		transition: 0.3s ease;
+		cursor: pointer;
+		width: 100%;
+
+		&__title {
+			color: $neutral-800;
+			@extend %body-16-semibold;
+			transition: 0.3s ease;
+		}
+
+		&__text {
+			color: $neutral-800;
+			@extend %body-16-regular;
+			display: none;
+			max-width: 71.2rem;
+		}
+
+		&:hover {
+			h3 {
+				color: $institucional-300;
+			}
+
+			picture {
+				filter: grayscale(0);
+			}
+		}
+
+		&--active {
+			h3 {
+				color: $institucional-300;
+			}
+
+			picture {
+				filter: grayscale(0);
+				transform: rotate(180deg);
+			}
+
+			p {
+				display: block;
+				animation: fadeUp 0.3s ease forwards;
+				margin-top: 1.2rem;
+			}
+		}
+	}
+
+	&__header {
+		@include flex(row, center, space-between);
+	}
+
+	&__icon {
+		transition: 0.3s ease;
+		filter: grayscale(100%);
+	}
+
+	@include responsive(1050px) {
+		&__accordion {
+			max-width: 70rem;
+		}
+	}
+
+	@include responsive(991px) {
+		.container {
+			flex-direction: column;
+			gap: 6rem;
+		}
+
+		&__accordion,
+		&__heading {
+			max-width: 100%;
+		}
+	}
+
+	@include responsive(991px) {
+		padding: 7.2rem 0;
+
+		&__title {
+			margin-bottom: 6.2rem;
+		}
+
+		.container {
+			gap: 4rem;
+		}
+
+		&__question {
+			&__title {
+				max-width: 22.7rem;
+			}
+		}
+	}
+}
+
+.gallery-modal {
+	background: $neutral-100;
+	position: relative;
+	z-index: z('header');
+	display: none;
+
+	&__header {
+		width: 100%;
+		background: $neutral-200;
+		padding: 2.3rem 0;
+		position: fixed;
+		width: 100%;
+		height: fit-content;
+		inset: 0;
+		.container {
+			@extend %container;
+			@include flex(row, center, space-between);
+		}
+		z-index: z('header');
+	}
+
+	&__title {
+		color: $neutral-800;
+		@extend %heading-20-regular;
+
+		span {
+			color: inherit;
+			font: inherit;
+			border-left: 1px solid $institucional-300;
+			padding-left: 1.6rem;
+			margin-left: 1.6rem;
+		}
+	}
+
+	&__back {
+		@extend %button-primary-medium;
+	}
+
+	&__grid {
+		padding: 11.2rem 0 2.4rem;
+		.container {
+			@extend %container;
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			gap: 2.4rem;
+		}
+
+		picture {
+			height: 50.9rem;
+			&:nth-of-type(1) {
+				grid-column: 1/3;
+			}
+		}
+
+		img {
+			border-radius: 0.8rem;
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+			cursor: pointer;
+		}
+	}
+
+	&__closebutton {
+		@extend %button-primary-medium;
+		padding: 0.9rem;
+		height: fit-content;
+		position: absolute;
+		right: 1.5rem;
+		top: -5.8rem;
+	}
+
+	&__slidewrapper {
+		padding: 8.3rem 0;
+		display: none;
+		height: 100vh;
+		&.show {
+			display: block;
+		}
+		.container {
+			position: relative;
+			@extend %container;
+			@include flex(column, center, center);
+			height: 100%;
+		}
+	}
+	&__controller {
+		position: absolute;
+		top: 50%;
+		left: 0;
+		transform: translateY(-50%);
+		z-index: 1;
+		width: 100%;
+		@include flex(row, center, space-between);
+
+		button {
+			width: 5.7778rem;
+			height: 5.7778rem;
+			border-radius: 50%;
+			background: $neutral-200;
+			@extend %center;
+
+			&.prev {
+				margin-left: -6rem;
+			}
+
+			&.next {
+				margin-right: -6rem;
+			}
+		}
+	}
+
+	&__slide {
+		width: 100%;
+		overflow: hidden;
+
+		.swiper-slide {
+			img {
+				border-radius: 0.8rem;
+				width: 100%;
+			}
+
+			legend {
+				@extend %body-14-regular;
+				color: $neutral-700;
+				margin-top: 1.2rem;
+			}
+		}
+	}
+
+	&__pagination {
+		margin-top: 2.4rem;
+		@include flex(row, center, center, 0.8rem);
+		@extend %body-16-semibold;
+		color: $neutral-900;
+		span {
+			font: inherit;
+			color: $institucional-300;
+			&.swiper-pagination-total {
+				color: inherit;
+			}
+		}
+	}
+
+	@include responsive(600px) {
+		&__header {
+			.container {
+				flex-direction: column;
+				gap: 2rem;
+			}
+		}
+
+		&__back {
+			margin-left: auto;
+		}
+
+		&__grid {
+			padding-top: 16.2rem;
+			.container {
+
+				grid-template-columns: 1fr;
+				row-gap: 2.4rem;
+				column-gap: 0;
+			}
+			picture {
+				height: auto;
+			}
+		}
+
+		&__controller {
+			display: none;
+		}
+	}
+}
+
+.menu-anchor {
+	position: sticky;
+	bottom: 2rem;
+	left: 0;
+	width: 100%;
+	z-index: z('header') ;
+	margin-bottom: -2rem;
+
+	.container {
+		@include flex(row, center, flex-start, 0.8rem)
+	}
+
+	&__buttons {
+		@include flex(row, center, flex-start, 1.2rem);
+		padding: 0.6rem;
+		border-radius: 1.6rem;
+		border: 2px solid $pos-graduacao-mestrado-blue-400;
+		background:  $pos-graduacao-mestrado-blue-400;
+		box-shadow: 0px 20px 28px -12px rgba(10, 18, 30, 0.10);
+		width: 100%;
+		max-width: fit-content;
+	}
+
+	&__backtop {
+		@extend %center;
+		width: 5.2rem;
+		height: 5.2rem;
+		border-radius: 1rem;
+		background: $pos-graduacao-mestrado-blue-300;
+	}
+
+	&__nav {
+		padding: 0.65rem 1.6rem;
+		border-radius: 1.6rem;
+		border: 2px solid $pos-graduacao-mestrado-blue-400;
+		background:  $pos-graduacao-mestrado-blue-400;
+		box-shadow: 0px 20px 28px -12px rgba(10, 18, 30, 0.10);
+		width: 100%;
+		overflow: hidden;
+		position: relative;
+
+		&::after {
+			position: absolute;
+			content: '';
+			width: 10.4rem;
+			height: 100%;
+			right: 0;
+			top: 0;
+			background: linear-gradient(270deg, #214F96 0%, rgba(33, 79, 150, 0.00) 100%);
+			pointer-events: none;
+		}
+
+	}
+
+	&__list {
+		@include flex(row, center, flex-start, 0.8rem);
+		overflow: scroll;
+		&::-webkit-scrollbar {
+			display: none;
+		}
+	}
+
+	&__link {
+		color: $neutral-100;
+		@extend %body-16-regular;
+		padding: 1.6rem;
+		opacity: .5;
+		transition: .3s ease;
+		flex: none;
+		scroll-behavior: smooth;
+		white-space: nowrap;
+		&:hover, &--active {
+			opacity: 1;
+		}
+
+		br {
+			display: none
+		}
+	}
+
+	&__cta {
+		@extend %button-primary-medium;
+		white-space: nowrap;
+	}
+
+	@include responsive(991px) {
+		display: none;
+	}
+}

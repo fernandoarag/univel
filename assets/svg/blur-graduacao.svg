@@ -1,0 +1,25 @@
+<svg width="292" height="441" viewBox="0 0 292 441" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="292" height="441" rx="24" fill="url(#paint0_linear_7009_18681)"/>
+<g opacity="0.4" filter="url(#filter0_f_7009_18681)">
+<ellipse cx="206" cy="481" rx="166" ry="157" fill="#E7216C"/>
+</g>
+<g filter="url(#filter1_f_7009_18681)">
+<ellipse cx="300.5" cy="509.5" rx="60.5" ry="61.5" fill="#E7216C"/>
+</g>
+<defs>
+<filter id="filter0_f_7009_18681" x="-110" y="174" width="632" height="614" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="75" result="effect1_foregroundBlur_7009_18681"/>
+</filter>
+<filter id="filter1_f_7009_18681" x="140" y="348" width="321" height="323" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="50" result="effect1_foregroundBlur_7009_18681"/>
+</filter>
+<linearGradient id="paint0_linear_7009_18681" x1="72.6218" y1="441" x2="72.6218" y2="210.643" gradientUnits="userSpaceOnUse">
+<stop offset="0.306144" stop-color="#194382"/>
+<stop offset="1" stop-color="#194382" stop-opacity="0"/>
+</linearGradient>
+</defs>
+</svg>

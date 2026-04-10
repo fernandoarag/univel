@@ -1,0 +1,9 @@
+includes/header.html
+includes/footer.html
+includes/doctype.html
+node_modules
+build
+css/*.min.css
+js/*.min.js
+*.min.css
+*.min.js
