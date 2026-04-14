@@ -7,11 +7,24 @@ namespace Univel\Inc;
  */
 class BlockAssets
 {
+	/** @var string|null */
+	public $css;
+
+	/** @var string|null */
+	public $js;
+
+	/** @var array */
+	public $localize;
+
 	public function __construct(
-		public readonly ?string $css = null,
-		public readonly ?string $js = null,
-		public readonly array $localize = []
-	) {}
+		$css = null,
+		$js = null,
+		array $localize = []
+	) {
+		$this->css     = $css;
+		$this->js      = $js;
+		$this->localize = $localize;
+	}
 
 	public function hasAssets(): bool
 	{
@@ -24,20 +37,49 @@ class BlockAssets
  */
 class BlockConfig
 {
+	/** @var string */
+	public $name;
+
+	/** @var string */
+	public $title;
+
+	/** @var string */
+	public $description;
+
+	/** @var string */
+	public $renderTemplate;
+
+	/** @var string */
+	public $mode;
+
+	/** @var string|array */
+	public $icon;
+
+	/** @var array */
+	public $supports;
+
+	/** @var BlockAssets|null */
+	public $assets;
+
 	public function __construct(
-		public readonly string $name,
-		public readonly string $title,
-		public readonly string $description,
-		public readonly string $renderTemplate,
-		public readonly string $mode = 'preview',
-		public readonly string|array $icon = [
-			'src' => 'block-default',
-			'foreground' => '#000000',
-			'background' => '#FFFFFF'
-		],
-		public readonly array $supports = ['mode' => false, 'anchor' => true],
-		public readonly ?BlockAssets $assets = null
-	) {}
+		$name,
+		$title,
+		$description,
+		$renderTemplate,
+		$mode = 'preview',
+		$icon = ['src' => 'block-default', 'foreground' => '#000000', 'background' => '#FFFFFF'],
+		array $supports = ['mode' => false, 'anchor' => true],
+		$assets = null
+	) {
+		$this->name           = $name;
+		$this->title          = $title;
+		$this->description    = $description;
+		$this->renderTemplate = $renderTemplate;
+		$this->mode           = $mode;
+		$this->icon           = $icon;
+		$this->supports       = $supports;
+		$this->assets         = $assets;
+	}
 
 	public function toAcfArray(): array
 	{
@@ -47,7 +89,7 @@ class BlockConfig
 			'description'     => $this->description,
 			'render_template' => $this->renderTemplate,
 			'mode'            => $this->mode,
-			'icon'						=> $this->icon,
+			'icon'            => $this->icon,
 			'supports'        => $this->supports,
 		];
 	}
@@ -58,8 +100,11 @@ class BlockConfig
  */
 class BlockAssetsEnqueuer
 {
-	private string $templateUri;
-	private string $themeVersion;
+	/** @var string */
+	private $templateUri;
+
+	/** @var string */
+	private $themeVersion;
 
 	public function __construct()
 	{
@@ -127,13 +172,14 @@ class BlockAssetsEnqueuer
  */
 class Custom_ACF_Blocks
 {
-	public const BLOCKS_PATH = 'includes/blocks/';
-	public const BLOCKS_START_CARREIRAS_PATH = self::BLOCKS_PATH . 'StartCarreiras/';
+	const BLOCKS_PATH = 'includes/blocks/';
+	const BLOCKS_START_CARREIRAS_PATH = 'includes/blocks/StartCarreiras/';
 
-	private BlockAssetsEnqueuer $assetsEnqueuer;
+	/** @var BlockAssetsEnqueuer */
+	private $assetsEnqueuer;
 
 	/** @var BlockConfig[] */
-	private array $blocks;
+	private $blocks;
 
 	public function __construct()
 	{
@@ -160,12 +206,11 @@ class Custom_ACF_Blocks
 		global $post;
 
 		foreach ($this->blocks as $block) {
-			if (!$block->assets?->hasAssets()) {
+			if (!$block->assets || !$block->assets->hasAssets()) {
 				continue;
 			}
 
-			// && has_block("acf/{$block->name}", $post)
-			if ($post) {
+			if ($post && has_block("acf/{$block->name}", $post)) {
 				$this->assetsEnqueuer->enqueue($block);
 			}
 		}
@@ -176,71 +221,54 @@ class Custom_ACF_Blocks
 	 */
 	private function buildBlocksConfig(): array
 	{
-		// $ajaxUrl = admin_url('admin-ajax.php');
-
 		return [
 			new BlockConfig(
-				name: 'start-carreiras-banner',
-				title: __('Start Carreiras - Banner'),
-				description: 'Este bloco renderiza o banner da LP Start Carreiras.',
-				renderTemplate: self::BLOCKS_START_CARREIRAS_PATH . 'banner/block.php',
-				mode: 'edit',
-				icon: [
-					'foreground' => '#000000',
-					'background' => '#FFFFFF',
-					'src' => 'cover-image'
-				],
-				assets: new BlockAssets(
-					js: 'StartCarreiras/banner/scripts.js',
-					css: 'StartCarreiras/banner/styles.min.css',
+				'start-carreiras-banner',
+				__('Start Carreiras - Banner'),
+				'Este bloco renderiza o banner da LP Start Carreiras.',
+				self::BLOCKS_START_CARREIRAS_PATH . 'banner/block.php',
+				'edit',
+				['foreground' => '#000000', 'background' => '#FFFFFF', 'src' => 'cover-image'],
+				['mode' => false, 'anchor' => true],
+				new BlockAssets(
+					'StartCarreiras/banner/styles.min.css',
+					'StartCarreiras/banner/scripts.js'
 				)
 			),
 			new BlockConfig(
-				name: 'start-carreiras-about',
-				title: __('Start Carreiras - Sobre'),
-				description: 'Este bloco renderiza a seção "Sobre" da LP Start Carreiras.',
-				renderTemplate: self::BLOCKS_START_CARREIRAS_PATH . 'about/block.php',
-				mode: 'edit',
-				icon: [
-					'foreground' => '#000000',
-					'background' => '#FFFFFF',
-					'src' => 'text'
-				],
-				assets: new BlockAssets(
-					// js: 'StartCarreiras/about/scripts.js',
-					css: 'StartCarreiras/about/styles.min.css',
+				'start-carreiras-about',
+				__('Start Carreiras - Sobre'),
+				'Este bloco renderiza a seção "Sobre" da LP Start Carreiras.',
+				self::BLOCKS_START_CARREIRAS_PATH . 'about/block.php',
+				'edit',
+				['foreground' => '#000000', 'background' => '#FFFFFF', 'src' => 'text'],
+				['mode' => false, 'anchor' => true],
+				new BlockAssets(
+					'StartCarreiras/about/styles.min.css'
 				)
 			),
 			new BlockConfig(
-				name: 'start-carreiras-video',
-				title: __('Start Carreiras - Vídeo'),
-				description: 'Este bloco renderiza a seção "Vídeo" da LP Start Carreiras.',
-				renderTemplate: self::BLOCKS_START_CARREIRAS_PATH . 'video/block.php',
-				mode: 'edit',
-				icon: [
-					'foreground' => '#000000',
-					'background' => '#FFFFFF',
-					'src' => 'format-video'
-				],
-				assets: new BlockAssets(
-					// js: 'StartCarreiras/video/scripts.js',
-					css: 'StartCarreiras/video/styles.min.css',
+				'start-carreiras-video',
+				__('Start Carreiras - Vídeo'),
+				'Este bloco renderiza a seção "Vídeo" da LP Start Carreiras.',
+				self::BLOCKS_START_CARREIRAS_PATH . 'video/block.php',
+				'edit',
+				['foreground' => '#000000', 'background' => '#FFFFFF', 'src' => 'format-video'],
+				['mode' => false, 'anchor' => true],
+				new BlockAssets(
+					'StartCarreiras/video/styles.min.css'
 				)
 			),
 			new BlockConfig(
-				name: 'start-carreiras-partners',
-				title: __('Start Carreiras - Parceiros'),
-				description: 'Este bloco renderiza a seção "Parceiros" da LP Start Carreiras.',
-				renderTemplate: self::BLOCKS_START_CARREIRAS_PATH . 'partners/block.php',
-				mode: 'edit',
-				icon: [
-					'foreground' => '#000000',
-					'background' => '#FFFFFF',
-					'src' => 'networking'
-				],
-				assets: new BlockAssets(
-					// js: 'StartCarreiras/partners/scripts.js',
-					css: 'StartCarreiras/partners/styles.min.css',
+				'start-carreiras-partners',
+				__('Start Carreiras - Parceiros'),
+				'Este bloco renderiza a seção "Parceiros" da LP Start Carreiras.',
+				self::BLOCKS_START_CARREIRAS_PATH . 'partners/block.php',
+				'edit',
+				['foreground' => '#000000', 'background' => '#FFFFFF', 'src' => 'networking'],
+				['mode' => false, 'anchor' => true],
+				new BlockAssets(
+					'StartCarreiras/partners/styles.min.css'
 				)
 			),
 		];
