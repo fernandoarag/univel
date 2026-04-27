@@ -37,12 +37,18 @@
 </head>
 
 <body>
+	<?php
+	$logo = get_field('h_logo', 'option');
+	$button = get_field('h_button', 'option');
+	?>
 	<header class="header-start-carreiras">
 		<div class="header-start-carreiras__container container">
 			<a href="<?= get_home_url(); ?>" rel="noopener noreferrer">
-				<img src="<?= get_template_directory_uri() ?>/assets/brand/logo-univel-light.svg" alt="Univel — Centro Universitário" title="Logo Univel">
+				<img src="<?= $logo['url']; ?>" alt="Univel — Centro Universitário" title="Logo Univel">
 			</a>
 
-			<a href="#" class="button-primary-start-carreiras">Acesse a Plataforma</a>
+			<a href="<?= $button['url']; ?>" class="button-primary-start-carreiras" target="<?= $button['target'] ?? '_self' ?>" rel="noopener noreferrer">
+				<?= $button['title']; ?>
+			</a>
 		</div>
 	</header>

@@ -48,7 +48,7 @@ if ($block): ?>
 					<?php endif; ?>
 
 					<?php if ($button): ?>
-						<a href="<?= $button['url'] ?>" class="button-primary-start-carreiras">
+						<a href="<?= $button['url'] ?>" class="button-primary-start-carreiras" target="<?= $button['target'] ?? '_self' ?>" rel="noopener noreferrer">
 							<?= $button['title'] ?>
 
 							<svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">

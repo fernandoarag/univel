@@ -14,7 +14,7 @@ get_header('', array('style' => 'home')); ?>
 						$link_url = $link['url'];
 						$link_title = $link['title'];
 						$link_target = $link['target'] ? $link['target'] : '_self';
-						?>
+					?>
 						<div class="swiper-slide">
 							<a class="s-hero__banner" href="<?php echo esc_url($link_url); ?>"
 								target="<?php echo esc_attr($link_target); ?>">
@@ -32,7 +32,8 @@ get_header('', array('style' => 'home')); ?>
 							</a>
 						</div>
 					<?php endif; ?>
-				<?php endwhile; else: endif; ?>
+			<?php endwhile;
+			else: endif; ?>
 		</div>
 	</div>
 	<div class="container">
@@ -75,7 +76,7 @@ get_header('', array('style' => 'home')); ?>
 							$link_url = $link['url'];
 							$link_title = $link['title'];
 							$link_target = $link['target'] ? $link['target'] : '_self';
-							?>
+						?>
 							<a class="s-search__result__link" href="<?php echo esc_url($link_url); ?>"
 								target="<?php echo esc_attr($link_target); ?>">
 								<?php echo $link_title ?>
@@ -99,7 +100,7 @@ get_header('', array('style' => 'home')); ?>
 						$link_url = $link['url'];
 						$link_title = $link['title'];
 						$link_target = $link['target'] ? $link['target'] : '_self';
-						?>
+					?>
 						<a class="s-search__item" href="<?php echo esc_url($link_url); ?>"
 							target="<?php echo esc_attr($link_target); ?>">
 							<picture>
@@ -143,7 +144,7 @@ get_header('', array('style' => 'home')); ?>
 						$link_url = $link['url'];
 						$link_title = $link['title'];
 						$link_target = $link['target'] ? $link['target'] : '_self';
-						?>
+					?>
 						<a class="s-univel__card" href="<?php echo esc_url($link_url); ?>"
 							target="<?php echo esc_attr($link_target); ?>" data-type="graduacao">
 							<picture>
@@ -161,7 +162,8 @@ get_header('', array('style' => 'home')); ?>
 									if ($tags):
 										foreach ($tags as $tag): ?>
 											<span><?php echo $tag; ?></span>
-										<?php endforeach; endif; ?>
+									<?php endforeach;
+									endif; ?>
 								</div>
 							</div>
 							<div class="s-univel__card__text">
@@ -181,8 +183,8 @@ get_header('', array('style' => 'home')); ?>
 	<div class="container">
 		<div class="s-about__banner">
 			<picture><?php
-			$image = get_field('image');
-			if (!empty($image)): ?>
+								$image = get_field('image');
+								if (!empty($image)): ?>
 					<img src="<?php echo esc_url($image['url']); ?>" alt="<?php echo esc_attr($image['alt']); ?>" />
 				<?php endif; ?>
 			</picture>
@@ -193,15 +195,16 @@ get_header('', array('style' => 'home')); ?>
 				the_row(); ?>
 				<div class="s-about__card">
 					<picture><?php
-					$image = get_sub_field('icon');
-					if (!empty($image)): ?>
+										$image = get_sub_field('icon');
+										if (!empty($image)): ?>
 							<img src="<?php echo esc_url($image['url']); ?>" alt="<?php echo esc_attr($image['alt']); ?>" />
 						<?php endif; ?>
 					</picture>
 					<h3><?php the_sub_field('title') ?></h3>
 					<p><?php the_sub_field('text') ?></p>
 				</div>
-			<?php endwhile; else: endif; ?>
+		<?php endwhile;
+		else: endif; ?>
 	</div>
 </section>
 
@@ -216,7 +219,7 @@ get_header('', array('style' => 'home')); ?>
 				$link_url = $link['url'];
 				$link_title = $link['title'];
 				$link_target = $link['target'] ? $link['target'] : '_self';
-				?>
+			?>
 				<a class="s-structure__link" href="<?php echo esc_url($link_url); ?>"
 					target="<?php echo esc_attr($link_target); ?>"
 					data-arrow="right"><?php echo esc_html($link_title); ?></a>
@@ -252,7 +255,7 @@ get_header('', array('style' => 'home')); ?>
 						$link_url = $link['url'];
 						$link_title = $link['title'];
 						$link_target = $link['target'] ? $link['target'] : '_self';
-						?>
+					?>
 						<a class="s-study__link" href="<?php echo esc_url($link_url); ?>"
 							target="<?php echo esc_attr($link_target); ?>">
 							<picture>
@@ -278,7 +281,7 @@ get_header('', array('style' => 'home')); ?>
 	</div>
 </section>
 
-<?php include (get_template_directory() . '/includes/programs.php'); ?>
+<?php include(get_template_directory() . '/includes/programs.php'); ?>
 
 <section class="s-parallax"></section>
 
@@ -316,7 +319,7 @@ get_header('', array('style' => 'home')); ?>
 				$link_url = $link['url'];
 				$link_title = $link['title'];
 				$link_target = $link['target'] ? $link['target'] : '_self';
-				?>
+			?>
 				<a class="s-extension__link" href="<?php echo esc_url($link_url); ?>"
 					target="<?php echo esc_attr($link_target); ?>" data-arrow="right">
 					<?php echo esc_html($link_title); ?>
@@ -334,7 +337,7 @@ get_header('', array('style' => 'home')); ?>
 			$link_url = $link['url'];
 			$link_title = $link['title'];
 			$link_target = $link['target'] ? $link['target'] : '_self';
-			?>
+		?>
 			<a class="s-banner__link" href="<?php echo esc_url($link_url); ?>"
 				target="<?php echo esc_attr($link_target); ?>">
 				<picture class="s-banner__image">
@@ -412,7 +415,7 @@ get_header('', array('style' => 'home')); ?>
 												alt="icone de data">
 										</picture>
 										<span><?php $post_date = get_the_date();
-										echo esc_html($post_date) ?></span>
+													echo esc_html($post_date) ?></span>
 									</div>
 
 									<div class="s-blog__post__readtime">
@@ -468,7 +471,7 @@ get_header('', array('style' => 'home')); ?>
 												alt="icone de data">
 										</picture>
 										<span><?php $post_date = get_the_date();
-										echo esc_html($post_date) ?></span>
+													echo esc_html($post_date) ?></span>
 									</div>
 
 									<div class="s-blog__post__readtime">
@@ -481,7 +484,7 @@ get_header('', array('style' => 'home')); ?>
 								</div>
 							</a>
 						</div>
-					<?php endwhile;
+				<?php endwhile;
 					wp_reset_postdata();
 				endif;
 				?>
@@ -523,7 +526,8 @@ get_header('', array('style' => 'home')); ?>
 </section>
 
 
-<?php include (get_template_directory() . '/includes/contact-blog.php'); ?>
+<?php include(get_template_directory() . '/includes/contact-blog.php'); ?>
+
 <script src="<?php echo get_template_directory_uri() ?>/js/libs/swiper/swiper.min.js"></script>
 
 <?php get_footer('', array('script' => 'home')); ?>

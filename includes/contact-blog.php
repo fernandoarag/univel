@@ -23,7 +23,7 @@
 									$link_url = $link['url'];
 									$link_target = $link['target'] ? $link['target'] : '_self';
 									$link_title = $link['title'];
-									?>
+							?>
 
 									<a href="<?php echo esc_url($link_url); ?>" target="<?php echo esc_attr($link_target); ?>"
 										class="s-getintouch__card">
@@ -44,7 +44,7 @@
 					<?php else: endif; ?>
 				</div>
 
-				<?php echo do_shortcode('[contact-form-7 id="fc14f82" title="Formulário Geral"]')?>
+				<?= do_shortcode('[contact-form-7 id="fc14f82" title="Formulário Geral"]') ?>
 			</div>
 		</div>
 	</div>

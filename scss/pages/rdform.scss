@@ -1,0 +1,128 @@
+/* =========================================================
+   RD Station Form — Override de identidade visual
+   Wrapper: .rdstation-custom-wrapper
+   ========================================================= */
+
+.rdstation-custom-wrapper {
+	background-color: transparent !important;
+	border-radius: 12px;
+	padding: 32px 28px;
+	max-width: 480px;
+	/* Centralize com margin: 0 auto; se necessário */
+}
+
+#rd-section-mohareny {
+	background-color: rba(0, 0, 0, 0) !important;
+	border-bottom-style: none;
+	border-color: #000000;
+	border-left-style: none;
+	border-radius: 0px;
+	border-right-style: none;
+	border-top-style: none;
+	border-width: 1px;
+}
+
+/* Remove backgrounds e bordas padrão do RD */
+.rdstation-custom-wrapper form,
+.rdstation-custom-wrapper .bricks-form,
+.rdstation-custom-wrapper .rd-form {
+	background: transparent !important;
+	border: none !important;
+	padding: 0 !important;
+	box-shadow: none !important;
+}
+
+/* Labels */
+.rdstation-custom-wrapper label,
+.rdstation-custom-wrapper .bricks-form-field>label {
+	color: #d0ddf5 !important;
+	font-size: 14px !important;
+	font-weight: 500 !important;
+	margin-bottom: 8px !important;
+	display: block !important;
+}
+
+/* Inputs de texto, email e telefone */
+.rdstation-custom-wrapper input[type="text"],
+.rdstation-custom-wrapper input[type="email"],
+.rdstation-custom-wrapper input[type="tel"],
+.rdstation-custom-wrapper input[type="number"],
+.rdstation-custom-wrapper select,
+.rdstation-custom-wrapper textarea {
+	background: transparent !important;
+	border: 1.5px solid #2a52b0 !important;
+	border-radius: 8px !important;
+	color: #90a8d8 !important;
+	padding: 14px 16px !important;
+	font-size: 14px !important;
+	width: 100% !important;
+	box-sizing: border-box !important;
+	outline: none !important;
+	box-shadow: none !important;
+	transition: border-color 0.2s ease !important;
+}
+
+.rdstation-custom-wrapper input[type="text"]:focus,
+.rdstation-custom-wrapper input[type="email"]:focus,
+.rdstation-custom-wrapper input[type="tel"]:focus,
+.rdstation-custom-wrapper textarea:focus {
+	border-color: #5a82d8 !important;
+}
+
+/* Placeholder */
+.rdstation-custom-wrapper input::placeholder,
+.rdstation-custom-wrapper textarea::placeholder {
+	color: #5a76b8 !important;
+	opacity: 1 !important;
+}
+
+/* Checkbox */
+.rdstation-custom-wrapper input[type="checkbox"] {
+	accent-color: #e84393 !important;
+	width: 16px !important;
+	height: 16px !important;
+	flex-shrink: 0 !important;
+}
+
+/* Label do checkbox */
+.rdstation-custom-wrapper .bricks-form-field--checkbox label,
+.rdstation-custom-wrapper input[type="checkbox"]+label,
+.rdstation-custom-wrapper input[type="checkbox"]~label {
+	color: #c5d3ec !important;
+	font-size: 13px !important;
+	font-weight: 400 !important;
+}
+
+/* Botão de envio */
+.rdstation-custom-wrapper button[type="submit"],
+.rdstation-custom-wrapper input[type="submit"],
+.rdstation-custom-wrapper .bricks-form-submit {
+	background-color: #e84393 !important;
+	color: #ffffff !important;
+	border: none !important;
+	border-radius: 8px !important;
+	padding: 16px !important;
+	font-size: 15px !important;
+	font-weight: 600 !important;
+	width: 100% !important;
+	cursor: pointer !important;
+	letter-spacing: 0.3px !important;
+	transition: background-color 0.2s ease !important;
+}
+
+.rdstation-custom-wrapper button[type="submit"]:hover,
+.rdstation-custom-wrapper input[type="submit"]:hover {
+	background-color: #c8307a !important;
+}
+
+/* Mensagem de erro */
+.rdstation-custom-wrapper .bricks-form-field--error input,
+.rdstation-custom-wrapper .error input {
+	border-color: #e84393 !important;
+}
+
+.rdstation-custom-wrapper .bricks-form-message--error,
+.rdstation-custom-wrapper .error-message {
+	color: #f48fb1 !important;
+	font-size: 12px !important;
+}
